@@ -9645,6 +9645,7 @@ def udp_never_out(me, waited: float) -> None:
         _push_tcp(me, [finish_game(player_team(me), 0, 0, 1)])
     except Exception as exc:
         _log_error("udp never finish", exc)
+    _end_pings(me)
     _drop_player(me)
     aid = me.account_id
     t = threading.Timer(8.0, lambda: _push_aid(aid, _server_lines(_plain_line(UDP_NEVER_LINE))))
@@ -9761,6 +9762,7 @@ def afk_kick(me) -> None:
     _log_event("afk_kick", account=me.account_id, idle=round(idle, 1))
     _finished.add(launch)
     _push_tcp(me, [finish_game(player_team(me), 0, 0, 1)])
+    _end_pings(me)
     _drop_player(me)
     aid = me.account_id
     # The end screen (and the game's own highlight of the match so far) is
@@ -37578,8 +37580,50 @@ def _podium_emotes_later(mode, rng=None) -> list:
     return out
 
 
+# The match's end needs messages after it (Dec 25: games that stayed on the end screen for good, until the player closed
+# them). The game plays its highlight from the messages it has kept, up to about 2 s after the kill it shows. Its regular
+# end there (0x140133040: +0x150) sends it on to the podium and the lobby. But when it runs out of kept messages before
+# that, the same function only stops the playback (0x140132860), and nothing sends the game on any more: no ExitGame 52.
+# That takes a highlight of the match's last kill and nothing new in the 2 s after it. The official server went on with
+# Pingtime ab: in all 93 recordings with an end, for a median of 11.8 s after FinishGame, never silent for more than
+# 0.9 s. Ours only answers the game's own messages with it, so it stopped about a second and a half after the end.
+# Match setting "end_ping_seconds" (default 12; 0 = as before): how long a player's own Pingtime goes on, once a second.
+END_PING_SECONDS = 12.0
+END_PING_EVERY = 1.0
+_end_ping_runs: dict = _keep("_end_ping_runs", dict)      # launch id -> the newest end's mark
+
+
+def _end_pings(player) -> None:
+    try:
+        seconds = max(0.0, min(30.0, float(match_settings().get("end_ping_seconds", END_PING_SECONDS))))
+    except (TypeError, ValueError):
+        seconds = END_PING_SECONDS
+    if seconds <= 0 or getattr(getattr(player, "session", None), "push", None) is None:
+        return
+    launch, mark, left = player.launch_id, object(), int(seconds / END_PING_EVERY)
+    exits = _exit_game_at.get(launch)
+    _end_ping_runs[launch] = mark
+
+    def run():
+        try:
+            for _ in range(left):
+                time.sleep(END_PING_EVERY)
+                # their next match, their way out of this one, or a newer end
+                if (launch not in _finished or _exit_game_at.get(launch) != exits
+                        or _end_ping_runs.get(launch) is not mark):
+                    return
+                _push_tcp(player, [pingtime_msg(player.account_id, _ping_of(launch))])
+        except Exception as exc:
+            _log_error("end pings", exc)
+        finally:
+            if _end_ping_runs.get(launch) is mark:
+                _end_ping_runs.pop(launch, None)
+    threading.Thread(target=run, daemon=True, name="end-pings").start()
+
+
 def results_after_finish(player) -> None:
     """Called when FinishGame goes to `player`."""
+    _end_pings(player)
     try:
         _podium_idle_later(player)
     except Exception as exc:
@@ -40511,6 +40555,7 @@ def worker_message(kind: int, header: dict, payload: bytes) -> None:
     elif kind == workers.K_EXIT and launch is not None:
         # ExitGame 52 came in on the lobby link (see exit_game)
         _exit_seen.add(launch)
+        _exit_game_at[launch] = time.monotonic()
         player = matchstate.MATCH.by_launch(launch)
         if player is not None:
             _drop_player(player)
