@@ -1,0 +1,21 @@
+{
+ "schema_version": 1,
+ "data_folder": "IronsightOriginal",
+ "name": "Ironsight Original (fan project)",
+ "shortcut": "Ironsight Original",
+ "shortcut_text": "Play Ironsight",
+ "icon": "",
+ "picture": "",
+ "own_sign_in_certificates": [],
+ "loopback_server": true,
+ "session_report": false,
+ "updates": false,
+ "extra_options": false,
+ "settings_copy": true,
+ "small_title": "SELF-HOSTED",
+ "second_title": "ORIGINAL",
+ "tagline": "The original Ironsight, as it was at the end. Play on a server someone runs for you, or run your own on this PC (see HOW TO JOIN.txt).",
+ "password_help": "Forgot your password? Ask the server operator.",
+ "password_help_link": "",
+ "links": {"discord": "", "how_to_join": "", "report": "", "status": "", "updates": "", "support": ""}
+}

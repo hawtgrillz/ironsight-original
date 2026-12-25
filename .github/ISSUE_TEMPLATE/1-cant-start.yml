@@ -1,0 +1,75 @@
+name: Can't start / can't host
+description: The game, the launcher or your own server doesn't start
+title: "Can't start: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Everybody can read this page.** Never post passwords, internet addresses (IP addresses), your `data` folder or `events.jsonl`.
+        In a screenshot, cover the addresses first: the black window shows yours.
+        Found a security problem? Don't write it here, see SECURITY.md.
+  - type: dropdown
+    id: windows
+    attributes:
+      label: Windows version
+      description: "Windows key + R, type winver, press Enter."
+      options:
+        - Windows 11
+        - Windows 10
+        - Something else (say what below)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version of Ironsight Original
+      description: The number in IRONSIGHT-LAUNCHER-VERSION.txt, in the extracted folder.
+      placeholder: "2026.12.25.9"
+    validations:
+      required: true
+  - type: dropdown
+    id: file
+    attributes:
+      label: What did you start?
+      options:
+        - Play alone
+        - Host a server
+        - Install Ironsight (from a friend's ZIP)
+        - The Ironsight Original icon on the desktop
+        - Give coins or chips
+        - Remove Ironsight
+        - The server by hand, with commands
+    validations:
+      required: true
+  - type: textarea
+    id: message
+    attributes:
+      label: What does the window say?
+      description: The last lines of the black window, or the launcher's message. Or drag a screenshot into the next box.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, step by step?
+      placeholder: "1. I extracted the ZIP. 2. I double-clicked Play alone. 3. ..."
+    validations:
+      required: true
+  - type: textarea
+    id: router
+    attributes:
+      label: Router and port steps you tried (only if you host)
+      placeholder: "None, I play alone. / Forwarded 31443, 31444, 31446 TCP and 31445 UDP, allowed python.exe in the firewall."
+  - type: input
+    id: game
+    attributes:
+      label: Where is your copy of the game from, and which antivirus program do you have?
+      placeholder: "Steam, Windows' own antivirus"
+  - type: checkboxes
+    id: private
+    attributes:
+      label: Before you send it
+      options:
+        - label: There are no passwords and no internet addresses in my text and my pictures.
+          required: true

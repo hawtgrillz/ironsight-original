@@ -1,0 +1,4 @@
+{
+ "comment": "Chips, GP and XP given by hand on your server: {\"id\": \"any name, once\", \"account\": 1, \"chips\": 0, \"gp\": 0, \"xp\": 0, \"why\": \"\"}. Each is paid once, the next time that account's progress is read or changed.",
+ "grants": []
+}

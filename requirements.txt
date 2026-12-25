@@ -1,0 +1,2 @@
+cryptography>=41
+numpy>=1.26

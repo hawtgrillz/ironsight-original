@@ -1,0 +1,1115 @@
+{
+ "comment": "GunGame weapon sets (client mode/gamemode_gg.lua gungame_mode_weapons_N / _attaches_N); per level: item, gun base, item slot, magazine, reserve, attachment [base, item] or null, name. Built Oct 25 from the client data.",
+ "sets": [
+  [
+   {
+    "item": 122,
+    "base": 29,
+    "slot": 0,
+    "mag": 30,
+    "reserve": 90,
+    "att": [
+     13,
+     3007
+    ],
+    "name": "QBZ95"
+   },
+   {
+    "item": 104,
+    "base": 9,
+    "slot": 0,
+    "mag": 30,
+    "reserve": 90,
+    "att": [
+     60,
+     31372
+    ],
+    "name": "M4ACCM"
+   },
+   {
+    "item": 113,
+    "base": 21,
+    "slot": 0,
+    "mag": 20,
+    "reserve": 80,
+    "att": [
+     15,
+     3004
+    ],
+    "name": "SCAR-H"
+   },
+   {
+    "item": 32038,
+    "base": 118,
+    "slot": 0,
+    "mag": 5,
+    "reserve": 25,
+    "att": [
+     46,
+     32156
+    ],
+    "name": "Kar98"
+   },
+   {
+    "item": 32100,
+    "base": 66,
+    "slot": 0,
+    "mag": 30,
+    "reserve": 90,
+    "att": null,
+    "name": "TOMPSON"
+   },
+   {
+    "item": 31402,
+    "base": 10,
+    "slot": 0,
+    "mag": 30,
+    "reserve": 90,
+    "att": [
+     7,
+     3002
+    ],
+    "name": "HoneyBadger"
+   },
+   {
+    "item": 110,
+    "base": 2,
+    "slot": 0,
+    "mag": 30,
+    "reserve": 90,
+    "att": null,
+    "name": "SG553"
+   },
+   {
+    "item": 109,
+    "base": 11,
+    "slot": 0,
+    "mag": 30,
+    "reserve": 90,
+    "att": null,
+    "name": "ARX160"
+   },
+   {
+    "item": 111,
+    "base": 25,
+    "slot": 0,
+    "mag": 50,
+    "reserve": 100,
+    "att": [
+     62,
+     31374
+    ],
+    "name": "AR57"
+   },
+   {
+    "item": 510,
+    "base": 67,
+    "slot": 0,
+    "mag": 20,
+    "reserve": 120,
+    "att": null,
+    "name": "VZ61"
+   },
+   {
+    "item": 1004,
+    "base": 110,
+    "slot": 0,
+    "mag": 8,
+    "reserve": 24,
+    "att": [
+     9,
+     3010
+    ],
+    "name": "CF-X50"
+   },
+   {
+    "item": 1502,
+    "base": 154,
+    "slot": 0,
+    "mag": 75,
+    "reserve": 150,
+    "att": [
+     18,
+     3012
+    ],
+    "name": "MG3"
+   },
+   {
+    "item": 120,
+    "base": 123,
+    "slot": 0,
+    "mag": 10,
+    "reserve": 70,
+    "att": [
+     10,
+     3008
+    ],
+    "name": "VSS"
+   },
+   {
+    "item": 32070,
+    "base": 186,
+    "slot": 1,
+    "mag": 8,
+    "reserve": 24,
+    "att": null,
+    "name": "Luger"
+   },
+   {
+    "item": 2006,
+    "base": 195,
+    "slot": 1,
+    "mag": 15,
+    "reserve": 45,
+    "att": null,
+    "name": "KARD"
+   },
+   {
+    "item": 2005,
+    "base": 191,
+    "slot": 1,
+    "mag": 8,
+    "reserve": 16,
+    "att": null,
+    "name": "SPAS12"
+   },
+   {
+    "item": 2016,
+    "base": 209,
+    "slot": 0,
+    "mag": 0,
+    "reserve": 0,
+    "att": null,
+    "name": "Shield"
+   },
+   {
+    "item": 32130,
+    "base": 214,
+    "slot": 4,
+    "mag": 0,
+    "reserve": 0,
+    "att": null,
+    "name": "MACE"
+   }
+  ],
+  [
+   {
+    "item": 105,
+    "base": 12,
+    "slot": 0,
+    "mag": 30,
+    "reserve": 90,
+    "att": [
+     12,
+     3006
+    ],
+    "name": "AUGA3"
+   },
+   {
+    "item": 102,
+    "base": 3,
+    "slot": 0,
+    "mag": 30,
+    "reserve": 90,
+    "att": [
+     8,
+     3003
+    ],
+    "name": "G36C"
+   },
+   {
+    "item": 103,
+    "base": 6,
+    "slot": 0,
+    "mag": 30,
+    "reserve": 90,
+    "att": [
+     6,
+     3009
+    ],
+    "name": "FAMAS"
+   },
+   {
+    "item": 1503,
+    "base": 155,
+    "slot": 0,
+    "mag": 75,
+    "reserve": 150,
+    "att": null,
+    "name": "PKP"
+   },
+   {
+    "item": 502,
+    "base": 62,
+    "slot": 0,
+    "mag": 50,
+    "reserve": 100,
+    "att": [
+     3,
+     3001
+    ],
+    "name": "P90TR"
+   },
+   {
+    "item": 106,
+    "base": 18,
+    "slot": 0,
+    "mag": 30,
+    "reserve": 90,
+    "att": null,
+    "name": "AK47"
+   },
+   {
+    "item": 116,
+    "base": 8,
+    "slot": 0,
+    "mag": 30,
+    "reserve": 90,
+    "att": [
+     5,
+     31371
+    ],
+    "name": "MSBS_556B"
+   },
+   {
+    "item": 31882,
+    "base": 156,
+    "slot": 0,
+    "mag": 100,
+    "reserve": 100,
+    "att": null,
+    "name": "M240LWS"
+   },
+   {
+    "item": 503,
+    "base": 65,
+    "slot": 0,
+    "mag": 64,
+    "reserve": 128,
+    "att": null,
+    "name": "PP90M1"
+   },
+   {
+    "item": 1003,
+    "base": 119,
+    "slot": 0,
+    "mag": 5,
+    "reserve": 15,
+    "att": null,
+    "name": "BLASER93"
+   },
+   {
+    "item": 119,
+    "base": 28,
+    "slot": 0,
+    "mag": 30,
+    "reserve": 90,
+    "att": null,
+    "name": "HOWA_TYPE_89"
+   },
+   {
+    "item": 118,
+    "base": 26,
+    "slot": 0,
+    "mag": 30,
+    "reserve": 90,
+    "att": null,
+    "name": "AN94"
+   },
+   {
+    "item": 505,
+    "base": 71,
+    "slot": 0,
+    "mag": 30,
+    "reserve": 90,
+    "att": [
+     11,
+     3005
+    ],
+    "name": "VECTOR"
+   },
+   {
+    "item": 1002,
+    "base": 116,
+    "slot": 0,
+    "mag": 10,
+    "reserve": 20,
+    "att": [
+     20,
+     3014
+    ],
+    "name": "SVD"
+   },
+   {
+    "item": 501,
+    "base": 61,
+    "slot": 0,
+    "mag": 30,
+    "reserve": 90,
+    "att": null,
+    "name": "MP7A1"
+   },
+   {
+    "item": 2004,
+    "base": 190,
+    "slot": 1,
+    "mag": 10,
+    "reserve": 20,
+    "att": null,
+    "name": "JACKHAMMER"
+   },
+   {
+    "item": 31553,
+    "base": 180,
+    "slot": 1,
+    "mag": 7,
+    "reserve": 21,
+    "att": null,
+    "name": "M1911"
+   },
+   {
+    "item": 2008,
+    "base": 182,
+    "slot": 1,
+    "mag": 13,
+    "reserve": 26,
+    "att": null,
+    "name": "Px4Storm"
+   }
+  ],
+  [
+   {
+    "item": 31551,
+    "base": 30,
+    "slot": 0,
+    "mag": 30,
+    "reserve": 90,
+    "att": [
+     7,
+     3002
+    ],
+    "name": "OTs-14"
+   },
+   {
+    "item": 115,
+    "base": 7,
+    "slot": 0,
+    "mag": 30,
+    "reserve": 90,
+    "att": [
+     11,
+     3005
+    ],
+    "name": "TAR21"
+   },
+   {
+    "item": 112,
+    "base": 5,
+    "slot": 0,
+    "mag": 30,
+    "reserve": 90,
+    "att": [
+     13,
+     3007
+    ],
+    "name": "K2C"
+   },
+   {
+    "item": 1001,
+    "base": 112,
+    "slot": 0,
+    "mag": 5,
+    "reserve": 15,
+    "att": null,
+    "name": "DSR1"
+   },
+   {
+    "item": 31478,
+    "base": 64,
+    "slot": 0,
+    "mag": 30,
+    "reserve": 90,
+    "att": [
+     62,
+     31374
+    ],
+    "name": "MX4STORM"
+   },
+   {
+    "item": 107,
+    "base": 20,
+    "slot": 0,
+    "mag": 20,
+    "reserve": 80,
+    "att": null,
+    "name": "SA58OSW"
+   },
+   {
+    "item": 1504,
+    "base": 150,
+    "slot": 0,
+    "mag": 100,
+    "reserve": 100,
+    "att": null,
+    "name": "MK46"
+   },
+   {
+    "item": 31552,
+    "base": 15,
+    "slot": 0,
+    "mag": 30,
+    "reserve": 90,
+    "att": [
+     3,
+     3001
+    ],
+    "name": "M16A4"
+   },
+   {
+    "item": 508,
+    "base": 60,
+    "slot": 0,
+    "mag": 30,
+    "reserve": 90,
+    "att": null,
+    "name": "MP9"
+   },
+   {
+    "item": 101,
+    "base": 1,
+    "slot": 0,
+    "mag": 30,
+    "reserve": 90,
+    "att": null,
+    "name": "AK12"
+   },
+   {
+    "item": 509,
+    "base": 72,
+    "slot": 0,
+    "mag": 25,
+    "reserve": 100,
+    "att": null,
+    "name": "LWRC"
+   },
+   {
+    "item": 108,
+    "base": 23,
+    "slot": 0,
+    "mag": 20,
+    "reserve": 40,
+    "att": [
+     18,
+     3012
+    ],
+    "name": "M39EMR"
+   },
+   {
+    "item": 31550,
+    "base": 189,
+    "slot": 1,
+    "mag": 8,
+    "reserve": 16,
+    "att": null,
+    "name": "M1014"
+   },
+   {
+    "item": 507,
+    "base": 77,
+    "slot": 0,
+    "mag": 30,
+    "reserve": 90,
+    "att": null,
+    "name": "PDR-C"
+   },
+   {
+    "item": 1005,
+    "base": 114,
+    "slot": 0,
+    "mag": 10,
+    "reserve": 20,
+    "att": [
+     9,
+     3010
+    ],
+    "name": "PSG1"
+   },
+   {
+    "item": 506,
+    "base": 73,
+    "slot": 0,
+    "mag": 20,
+    "reserve": 100,
+    "att": null,
+    "name": "PP2000"
+   },
+   {
+    "item": 2018,
+    "base": 213,
+    "slot": 1,
+    "mag": 19,
+    "reserve": 38,
+    "att": null,
+    "name": "GLOCK18C"
+   },
+   {
+    "item": 31554,
+    "base": 183,
+    "slot": 1,
+    "mag": 15,
+    "reserve": 30,
+    "att": null,
+    "name": "M9A1"
+   }
+  ],
+  [
+   {
+    "item": 112,
+    "base": 5,
+    "slot": 0,
+    "mag": 30,
+    "reserve": 90,
+    "att": [
+     3,
+     3001
+    ],
+    "name": "K2C"
+   },
+   {
+    "item": 32249,
+    "base": 31,
+    "slot": 0,
+    "mag": 20,
+    "reserve": 100,
+    "att": [
+     6,
+     3009
+    ],
+    "name": "RM277"
+   },
+   {
+    "item": 103,
+    "base": 6,
+    "slot": 0,
+    "mag": 30,
+    "reserve": 90,
+    "att": [
+     5,
+     31371
+    ],
+    "name": "FAMAS"
+   },
+   {
+    "item": 114,
+    "base": 4,
+    "slot": 0,
+    "mag": 20,
+    "reserve": 40,
+    "att": [
+     18,
+     3012
+    ],
+    "name": "HK417"
+   },
+   {
+    "item": 116,
+    "base": 8,
+    "slot": 0,
+    "mag": 30,
+    "reserve": 90,
+    "att": null,
+    "name": "MSBS_556B"
+   },
+   {
+    "item": 108,
+    "base": 23,
+    "slot": 0,
+    "mag": 20,
+    "reserve": 40,
+    "att": null,
+    "name": "M39EMR"
+   },
+   {
+    "item": 1502,
+    "base": 154,
+    "slot": 0,
+    "mag": 75,
+    "reserve": 150,
+    "att": null,
+    "name": "MG3"
+   },
+   {
+    "item": 31882,
+    "base": 156,
+    "slot": 0,
+    "mag": 100,
+    "reserve": 100,
+    "att": [
+     60,
+     31372
+    ],
+    "name": "M240LWS"
+   },
+   {
+    "item": 32593,
+    "base": 79,
+    "slot": 0,
+    "mag": 30,
+    "reserve": 90,
+    "att": null,
+    "name": "AKS74U"
+   },
+   {
+    "item": 507,
+    "base": 77,
+    "slot": 0,
+    "mag": 30,
+    "reserve": 90,
+    "att": null,
+    "name": "PDR-C"
+   },
+   {
+    "item": 31478,
+    "base": 64,
+    "slot": 0,
+    "mag": 30,
+    "reserve": 90,
+    "att": null,
+    "name": "MX4STORM"
+   },
+   {
+    "item": 111,
+    "base": 25,
+    "slot": 0,
+    "mag": 50,
+    "reserve": 100,
+    "att": null,
+    "name": "AR57"
+   },
+   {
+    "item": 121,
+    "base": 124,
+    "slot": 0,
+    "mag": 7,
+    "reserve": 21,
+    "att": [
+     14,
+     3011
+    ],
+    "name": "CHEYTAC"
+   },
+   {
+    "item": 32038,
+    "base": 118,
+    "slot": 0,
+    "mag": 5,
+    "reserve": 25,
+    "att": null,
+    "name": "Kar98"
+   },
+   {
+    "item": 2016,
+    "base": 209,
+    "slot": 0,
+    "mag": 0,
+    "reserve": 0,
+    "att": null,
+    "name": "Shield"
+   },
+   {
+    "item": 31550,
+    "base": 189,
+    "slot": 1,
+    "mag": 8,
+    "reserve": 16,
+    "att": null,
+    "name": "M1014"
+   },
+   {
+    "item": 2015,
+    "base": 207,
+    "slot": 1,
+    "mag": 6,
+    "reserve": 24,
+    "att": null,
+    "name": "chiappa_rhino"
+   },
+   {
+    "item": 2001,
+    "base": 181,
+    "slot": 1,
+    "mag": 7,
+    "reserve": 21,
+    "att": null,
+    "name": "TAC-OPS"
+   }
+  ],
+  [
+   {
+    "item": 31795,
+    "base": 16,
+    "slot": 0,
+    "mag": 30,
+    "reserve": 90,
+    "att": [
+     11,
+     3005
+    ],
+    "name": "HK416"
+   },
+   {
+    "item": 113,
+    "base": 21,
+    "slot": 0,
+    "mag": 20,
+    "reserve": 80,
+    "att": [
+     8,
+     3003
+    ],
+    "name": "SCAR-H"
+   },
+   {
+    "item": 101,
+    "base": 1,
+    "slot": 0,
+    "mag": 30,
+    "reserve": 90,
+    "att": [
+     7,
+     3002
+    ],
+    "name": "AK12"
+   },
+   {
+    "item": 107,
+    "base": 20,
+    "slot": 0,
+    "mag": 20,
+    "reserve": 80,
+    "att": null,
+    "name": "SA58OSW"
+   },
+   {
+    "item": 509,
+    "base": 72,
+    "slot": 0,
+    "mag": 25,
+    "reserve": 100,
+    "att": null,
+    "name": "LWRC"
+   },
+   {
+    "item": 31552,
+    "base": 15,
+    "slot": 0,
+    "mag": 30,
+    "reserve": 90,
+    "att": null,
+    "name": "M16A4"
+   },
+   {
+    "item": 1503,
+    "base": 155,
+    "slot": 0,
+    "mag": 75,
+    "reserve": 150,
+    "att": null,
+    "name": "PKP"
+   },
+   {
+    "item": 1501,
+    "base": 151,
+    "slot": 0,
+    "mag": 100,
+    "reserve": 100,
+    "att": [
+     6,
+     3009
+    ],
+    "name": "ULTIMAX"
+   },
+   {
+    "item": 32309,
+    "base": 78,
+    "slot": 0,
+    "mag": 25,
+    "reserve": 100,
+    "att": null,
+    "name": "UMP45"
+   },
+   {
+    "item": 505,
+    "base": 71,
+    "slot": 0,
+    "mag": 30,
+    "reserve": 90,
+    "att": [
+     12,
+     3006
+    ],
+    "name": "VECTOR"
+   },
+   {
+    "item": 506,
+    "base": 73,
+    "slot": 0,
+    "mag": 20,
+    "reserve": 100,
+    "att": null,
+    "name": "PP2000"
+   },
+   {
+    "item": 508,
+    "base": 60,
+    "slot": 0,
+    "mag": 30,
+    "reserve": 90,
+    "att": null,
+    "name": "MP9"
+   },
+   {
+    "item": 125,
+    "base": 125,
+    "slot": 0,
+    "mag": 5,
+    "reserve": 25,
+    "att": [
+     21,
+     3015
+    ],
+    "name": "L96A1"
+   },
+   {
+    "item": 1002,
+    "base": 116,
+    "slot": 0,
+    "mag": 10,
+    "reserve": 20,
+    "att": null,
+    "name": "SVD"
+   },
+   {
+    "item": 2010,
+    "base": 193,
+    "slot": 1,
+    "mag": 1,
+    "reserve": 1,
+    "att": null,
+    "name": "M320_GLM"
+   },
+   {
+    "item": 2007,
+    "base": 194,
+    "slot": 1,
+    "mag": 1,
+    "reserve": 4,
+    "att": null,
+    "name": "CROSSBOW"
+   },
+   {
+    "item": 2003,
+    "base": 185,
+    "slot": 1,
+    "mag": 7,
+    "reserve": 21,
+    "att": null,
+    "name": "DESERTEAGLE"
+   },
+   {
+    "item": 32180,
+    "base": 187,
+    "slot": 1,
+    "mag": 15,
+    "reserve": 30,
+    "att": null,
+    "name": "P30"
+   }
+  ],
+  [
+   {
+    "item": 32393,
+    "base": 32,
+    "slot": 0,
+    "mag": 30,
+    "reserve": 90,
+    "att": [
+     12,
+     3006
+    ],
+    "name": "IXM5"
+   },
+   {
+    "item": 31551,
+    "base": 30,
+    "slot": 0,
+    "mag": 30,
+    "reserve": 90,
+    "att": [
+     60,
+     31372
+    ],
+    "name": "OTs-14"
+   },
+   {
+    "item": 109,
+    "base": 11,
+    "slot": 0,
+    "mag": 30,
+    "reserve": 90,
+    "att": [
+     8,
+     3003
+    ],
+    "name": "ARX160"
+   },
+   {
+    "item": 110,
+    "base": 2,
+    "slot": 0,
+    "mag": 30,
+    "reserve": 90,
+    "att": [
+     5,
+     31371
+    ],
+    "name": "SG553"
+   },
+   {
+    "item": 119,
+    "base": 28,
+    "slot": 0,
+    "mag": 30,
+    "reserve": 90,
+    "att": null,
+    "name": "HOWA_TYPE_89"
+   },
+   {
+    "item": 118,
+    "base": 26,
+    "slot": 0,
+    "mag": 30,
+    "reserve": 90,
+    "att": null,
+    "name": "AN94"
+   },
+   {
+    "item": 1501,
+    "base": 151,
+    "slot": 0,
+    "mag": 100,
+    "reserve": 100,
+    "att": null,
+    "name": "ULTIMAX"
+   },
+   {
+    "item": 1504,
+    "base": 150,
+    "slot": 0,
+    "mag": 100,
+    "reserve": 100,
+    "att": null,
+    "name": "MK46"
+   },
+   {
+    "item": 504,
+    "base": 69,
+    "slot": 0,
+    "mag": 30,
+    "reserve": 90,
+    "att": null,
+    "name": "MP5A5"
+   },
+   {
+    "item": 32100,
+    "base": 66,
+    "slot": 0,
+    "mag": 30,
+    "reserve": 90,
+    "att": null,
+    "name": "TOMPSON"
+   },
+   {
+    "item": 510,
+    "base": 67,
+    "slot": 0,
+    "mag": 20,
+    "reserve": 120,
+    "att": null,
+    "name": "VZ61"
+   },
+   {
+    "item": 503,
+    "base": 65,
+    "slot": 0,
+    "mag": 64,
+    "reserve": 128,
+    "att": [
+     13,
+     3007
+    ],
+    "name": "PP90M1"
+   },
+   {
+    "item": 120,
+    "base": 123,
+    "slot": 0,
+    "mag": 10,
+    "reserve": 70,
+    "att": [
+     10,
+     3008
+    ],
+    "name": "VSS"
+   },
+   {
+    "item": 1005,
+    "base": 114,
+    "slot": 0,
+    "mag": 10,
+    "reserve": 20,
+    "att": [
+     19,
+     3013
+    ],
+    "name": "PSG1"
+   },
+   {
+    "item": 2002,
+    "base": 184,
+    "slot": 1,
+    "mag": 6,
+    "reserve": 24,
+    "att": null,
+    "name": "PYTHON"
+   },
+   {
+    "item": 32624,
+    "base": 192,
+    "slot": 1,
+    "mag": 6,
+    "reserve": 18,
+    "att": null,
+    "name": "M1887"
+   },
+   {
+    "item": 2008,
+    "base": 182,
+    "slot": 1,
+    "mag": 13,
+    "reserve": 26,
+    "att": null,
+    "name": "Px4Storm"
+   },
+   {
+    "item": 2013,
+    "base": 205,
+    "slot": 1,
+    "mag": 6,
+    "reserve": 0,
+    "att": null,
+    "name": "EMP_MSGL"
+   }
+  ]
+ ]
+}

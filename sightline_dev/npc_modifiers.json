@@ -1,0 +1,768 @@
+{
+ "_about": "npc_modifier.xml's NPC aim and gun damage per modifier (tools/npc_modifiers.py)",
+ "modifiers": {
+  "AI_mis_ally": {
+   "min": 0.1,
+   "max": 0.2,
+   "ramp_ms": 2000.0,
+   "near_cm": 400.0,
+   "near": 0.1,
+   "damage": 0.05,
+   "damage_sub": 0.05
+  },
+  "AI_mis_bomber_s": {
+   "damage": 0.2,
+   "damage_sub": 0.5,
+   "min": 1.0,
+   "max": 1.0,
+   "ramp_ms": 1.0,
+   "near_cm": 1.0,
+   "near": 1.0
+  },
+  "AI_mis_die_s": {
+   "min": 0.05,
+   "max": 0.05,
+   "ramp_ms": 2000.0,
+   "near_cm": 300.0,
+   "near": 0.05,
+   "damage": 0.01,
+   "damage_sub": 0.01
+  },
+  "AI_mis_heavy_s": {
+   "min": 0.15,
+   "max": 0.15,
+   "ramp_ms": 3000.0,
+   "near_cm": 200.0,
+   "near": 0.15,
+   "damage": 0.08,
+   "damage_sub": 0.15
+  },
+  "AI_mis_lmg_s": {
+   "min": 0.15,
+   "max": 0.15,
+   "ramp_ms": 3000.0,
+   "near_cm": 200.0,
+   "near": 0.15,
+   "damage": 0.05,
+   "damage_sub": 0.1
+  },
+  "AI_mis_metal_s": {
+   "min": 0.15,
+   "max": 0.3,
+   "ramp_ms": 2000.0,
+   "near_cm": 400.0,
+   "near": 0.2,
+   "damage": 0.05,
+   "damage_sub": 0.1
+  },
+  "AI_mis_rifle_s": {
+   "min": 0.01,
+   "max": 0.2,
+   "ramp_ms": 3000.0,
+   "near_cm": 400.0,
+   "near": 0.2,
+   "damage": 0.05,
+   "damage_sub": 0.1
+  },
+  "AI_mis_shooter_s": {
+   "min": 0.01,
+   "max": 0.2,
+   "ramp_ms": 3000.0,
+   "near_cm": 300.0,
+   "near": 0.2,
+   "damage": 0.08,
+   "damage_sub": 0.15
+  },
+  "AI_mis_siege_s": {
+   "min": 0.01,
+   "max": 0.2,
+   "ramp_ms": 3000.0,
+   "near_cm": 300.0,
+   "near": 0.5,
+   "damage": 0.1,
+   "damage_sub": 0.1
+  },
+  "AI_mis_sniper_s": {
+   "min": 0.3,
+   "max": 0.5,
+   "ramp_ms": 2000.0,
+   "near_cm": 300.0,
+   "near": 0.3,
+   "damage": 0.1,
+   "damage_sub": 0.2
+  },
+  "AI_sie_siege": {
+   "min": 1.0,
+   "max": 1.0,
+   "ramp_ms": 3000.0,
+   "near_cm": 200.0,
+   "near": 1.0,
+   "damage": 0.1,
+   "damage_sub": 0.1
+  },
+  "AI_suv_bomber": {
+   "damage": 0.35,
+   "damage_sub": 0.7,
+   "min": 1.0,
+   "max": 1.0,
+   "ramp_ms": 1.0,
+   "near_cm": 1.0,
+   "near": 1.0
+  },
+  "AI_suv_heavy": {
+   "min": 0.01,
+   "max": 0.5,
+   "ramp_ms": 3000.0,
+   "near_cm": 200.0,
+   "near": 0.5,
+   "damage": 0.1,
+   "damage_sub": 0.2
+  },
+  "AI_suv_heavy_blue": {
+   "min": 0.01,
+   "max": 0.5,
+   "ramp_ms": 3000.0,
+   "near_cm": 200.0,
+   "near": 0.5,
+   "damage": 0.1,
+   "damage_sub": 0.2
+  },
+  "AI_suv_heavy_gold": {
+   "min": 0.1,
+   "max": 0.8,
+   "ramp_ms": 3000.0,
+   "near_cm": 200.0,
+   "near": 0.8,
+   "damage": 0.2,
+   "damage_sub": 0.2
+  },
+  "AI_suv_heavy_holo": {
+   "min": 0.1,
+   "max": 0.8,
+   "ramp_ms": 3000.0,
+   "near_cm": 200.0,
+   "near": 0.8,
+   "damage": 0.2,
+   "damage_sub": 0.2
+  },
+  "AI_suv_heavy_red": {
+   "min": 0.01,
+   "max": 0.5,
+   "ramp_ms": 3000.0,
+   "near_cm": 200.0,
+   "near": 0.5,
+   "damage": 0.2,
+   "damage_sub": 0.2
+  },
+  "AI_suv_rifle": {
+   "min": 0.1,
+   "max": 0.2,
+   "ramp_ms": 2000.0,
+   "near_cm": 400.0,
+   "near": 0.2,
+   "damage": 0.08,
+   "damage_sub": 0.15
+  },
+  "AI_suv_rifle_blue": {
+   "min": 0.1,
+   "max": 0.2,
+   "ramp_ms": 2000.0,
+   "near_cm": 400.0,
+   "near": 0.2,
+   "damage": 0.08,
+   "damage_sub": 0.15
+  },
+  "AI_suv_rifle_gold": {
+   "min": 0.3,
+   "max": 0.5,
+   "ramp_ms": 2000.0,
+   "near_cm": 400.0,
+   "near": 0.5,
+   "damage": 0.15,
+   "damage_sub": 0.15
+  },
+  "AI_suv_rifle_holo": {
+   "min": 0.3,
+   "max": 0.5,
+   "ramp_ms": 2000.0,
+   "near_cm": 400.0,
+   "near": 0.1,
+   "damage": 0.15,
+   "damage_sub": 0.15
+  },
+  "AI_suv_rifle_red": {
+   "min": 0.1,
+   "max": 0.2,
+   "ramp_ms": 2000.0,
+   "near_cm": 400.0,
+   "near": 0.2,
+   "damage": 0.15,
+   "damage_sub": 0.15
+  },
+  "AI_suv_shooter": {
+   "min": 0.2,
+   "max": 0.3,
+   "ramp_ms": 2000.0,
+   "near_cm": 300.0,
+   "near": 0.3,
+   "damage": 0.15,
+   "damage_sub": 0.3
+  },
+  "AI_suv_shooter_blue": {
+   "min": 0.2,
+   "max": 0.3,
+   "ramp_ms": 2000.0,
+   "near_cm": 300.0,
+   "near": 0.3,
+   "damage": 0.15,
+   "damage_sub": 0.3
+  },
+  "AI_suv_shooter_gold": {
+   "min": 0.5,
+   "max": 0.6,
+   "ramp_ms": 2000.0,
+   "near_cm": 300.0,
+   "near": 0.6,
+   "damage": 0.3,
+   "damage_sub": 0.3
+  },
+  "AI_suv_shooter_holo": {
+   "min": 0.5,
+   "max": 0.6,
+   "ramp_ms": 2000.0,
+   "near_cm": 300.0,
+   "near": 0.6,
+   "damage": 0.3,
+   "damage_sub": 0.3
+  },
+  "AI_suv_shooter_red": {
+   "min": 0.2,
+   "max": 0.3,
+   "ramp_ms": 2000.0,
+   "near_cm": 300.0,
+   "near": 0.3,
+   "damage": 0.3,
+   "damage_sub": 0.3
+  },
+  "PISTOL": {
+   "min": 0.1,
+   "max": 0.33,
+   "ramp_ms": 1500.0,
+   "near_cm": 400.0,
+   "near": 0.33,
+   "damage": 0.15,
+   "damage_sub": 0.15
+  },
+  "big_zombie": {
+   "damage": 0.5,
+   "damage_sub": 0.5,
+   "min": 0.99,
+   "max": 1.0,
+   "ramp_ms": 500.0,
+   "near_cm": 400.0,
+   "near": 1.0
+  },
+  "bomber": {
+   "damage": 1.0,
+   "damage_sub": 1.0,
+   "min": 0.99,
+   "max": 1.0,
+   "ramp_ms": 1.0,
+   "near_cm": 1.0,
+   "near": 1.0
+  },
+  "bomber_box": {
+   "damage": 0.0,
+   "damage_sub": 0.0,
+   "min": 0.0,
+   "max": 0.0,
+   "ramp_ms": 0.0,
+   "near_cm": 0.0,
+   "near": 0.0
+  },
+  "bot_easy": {
+   "min": 0.05,
+   "max": 0.2,
+   "ramp_ms": 1500.0,
+   "near_cm": 400.0,
+   "near": 0.5,
+   "damage": 0.3,
+   "damage_sub": 0.3
+  },
+  "bot_hard": {
+   "min": 0.15,
+   "max": 0.6,
+   "ramp_ms": 800.0,
+   "near_cm": 400.0,
+   "near": 0.7,
+   "damage": 1.0,
+   "damage_sub": 1.0
+  },
+  "bot_hitman": {
+   "min": 0.1
+  },
+  "bot_normal": {
+   "min": 0.1,
+   "max": 0.4,
+   "ramp_ms": 1000.0,
+   "near_cm": 400.0,
+   "near": 0.5,
+   "damage": 0.7,
+   "damage_sub": 0.7
+  },
+  "bot_very_hard": {
+   "min": 0.5,
+   "max": 0.75,
+   "ramp_ms": 700.0,
+   "near_cm": 400.0,
+   "near": 0.33,
+   "damage": 1.0,
+   "damage_sub": 1.0
+  },
+  "defense_bomber": {
+   "min": 1.0,
+   "max": 1.0,
+   "ramp_ms": 3000.0,
+   "near_cm": 400.0,
+   "near": 1.0,
+   "damage": 0.2,
+   "damage_sub": 0.2
+  },
+  "defense_guard": {
+   "min": 0.1,
+   "max": 0.2,
+   "ramp_ms": 3000.0,
+   "near_cm": 200.0,
+   "near": 1.0,
+   "damage": 0.2,
+   "damage_sub": 0.2
+  },
+  "defense_heavy": {
+   "min": 0.1,
+   "max": 0.2,
+   "ramp_ms": 3000.0,
+   "near_cm": 200.0,
+   "near": 1.0,
+   "damage": 0.2,
+   "damage_sub": 0.2
+  },
+  "defense_shooter": {
+   "min": 0.1,
+   "max": 0.2,
+   "ramp_ms": 3000.0,
+   "near_cm": 200.0,
+   "near": 1.0,
+   "damage": 0.3,
+   "damage_sub": 0.3
+  },
+  "easy": {
+   "min": 0.1,
+   "max": 0.3,
+   "ramp_ms": 2000.0,
+   "near_cm": 300.0,
+   "near": 0.5,
+   "damage": 0.05,
+   "damage_sub": 0.05
+  },
+  "easy_ar": {
+   "min": 0.1,
+   "max": 0.2,
+   "ramp_ms": 2000.0,
+   "near_cm": 300.0,
+   "near": 0.5,
+   "damage": 0.01,
+   "damage_sub": 0.01
+  },
+  "elite_zombie": {
+   "damage": 0.5,
+   "damage_sub": 0.5
+  },
+  "elite_zombie2": {
+   "damage": 0.7,
+   "damage_sub": 0.7
+  },
+  "ghost": {
+   "min": 0.99,
+   "max": 1.0,
+   "ramp_ms": 500.0,
+   "near_cm": 400.0,
+   "near": 1.0,
+   "damage": 0.99,
+   "damage_sub": 0.99
+  },
+  "hard": {
+   "min": 0.2,
+   "max": 0.6,
+   "ramp_ms": 1000.0,
+   "near_cm": 300.0,
+   "near": 0.5,
+   "damage": 0.25,
+   "damage_sub": 0.25
+  },
+  "hard2": {
+   "min": 0.15,
+   "max": 0.33,
+   "ramp_ms": 1000.0,
+   "near_cm": 400.0,
+   "near": 1.0
+  },
+  "host_bomber": {
+   "damage": 0.1,
+   "damage_sub": 0.1,
+   "min": 0.99,
+   "max": 1.0,
+   "ramp_ms": 1.0,
+   "near_cm": 1.0,
+   "near": 1.0
+  },
+  "host_metalreaper": {
+   "damage": 0.1,
+   "damage_sub": 0.1
+  },
+  "host_sentinel": {
+   "min": 0.05,
+   "max": 0.05,
+   "ramp_ms": 3000.0,
+   "near_cm": 400.0,
+   "near": 0.1,
+   "damage": 0.05,
+   "damage_sub": 0.05
+  },
+  "host_shotgun": {
+   "min": 0.2,
+   "max": 0.3,
+   "ramp_ms": 1000.0,
+   "near_cm": 0.0,
+   "near": 0.33,
+   "damage": 0.2,
+   "damage_sub": 0.2
+  },
+  "hp_test": {
+   "damage": 0.01,
+   "damage_sub": 0.01
+  },
+  "hp_up_zombie": {
+   "damage": 0.4,
+   "damage_sub": 0.5
+  },
+  "lmg": {
+   "min": 0.1,
+   "max": 0.2,
+   "ramp_ms": 1000.0,
+   "near_cm": 1000.0,
+   "near": 0.5,
+   "damage": 0.25,
+   "damage_sub": 0.25
+  },
+  "metalreaper": {
+   "damage": 0.5,
+   "damage_sub": 0.5,
+   "min": 0.01,
+   "max": 0.5,
+   "ramp_ms": 3000.0,
+   "near_cm": 400.0,
+   "near": 0.5
+  },
+  "normal": {
+   "min": 0.15,
+   "max": 0.6,
+   "ramp_ms": 1000.0,
+   "near_cm": 300.0,
+   "near": 0.5,
+   "damage": 0.2,
+   "damage_sub": 0.2
+  },
+  "normal_AR": {
+   "min": 0.05,
+   "max": 0.33,
+   "ramp_ms": 1500.0,
+   "near_cm": 800.0,
+   "near": 0.5,
+   "damage": 0.2,
+   "damage_sub": 0.2
+  },
+  "normal_LMG": {
+   "min": 0.01,
+   "max": 0.1,
+   "ramp_ms": 2000.0,
+   "near_cm": 1000.0,
+   "near": 0.5,
+   "damage": 0.2,
+   "damage_sub": 0.2
+  },
+  "normal_SG": {
+   "min": 0.05,
+   "max": 0.4,
+   "ramp_ms": 1200.0,
+   "near_cm": 500.0,
+   "near": 0.5,
+   "damage": 0.15,
+   "damage_sub": 0.15
+  },
+  "normal_SMG": {
+   "min": 0.05,
+   "max": 0.5,
+   "ramp_ms": 1200.0,
+   "near_cm": 600.0,
+   "near": 0.33,
+   "damage": 0.2,
+   "damage_sub": 0.2
+  },
+  "normal_SR": {
+   "min": 1.0,
+   "max": 1.0,
+   "ramp_ms": 500.0,
+   "near_cm": 500.0,
+   "near": 1.0,
+   "damage": 0.9
+  },
+  "ranger": {
+   "damage": 0.1,
+   "damage_sub": 0.1,
+   "min": 0.99,
+   "max": 1.0,
+   "ramp_ms": 500.0,
+   "near_cm": 500.0,
+   "near": 1.0
+  },
+  "reaper_escort_hp": {
+   "damage": 100.0,
+   "damage_sub": 100.0
+  },
+  "shotgun_easy": {
+   "min": 0.2,
+   "max": 0.33,
+   "ramp_ms": 1000.0,
+   "near_cm": 0.0,
+   "near": 0.33,
+   "damage": 1.0,
+   "damage_sub": 1.0
+  },
+  "shotgun_hard": {
+   "min": 0.25,
+   "max": 0.5,
+   "ramp_ms": 1000.0,
+   "near_cm": 0.0,
+   "near": 0.33,
+   "damage": 1.2,
+   "damage_sub": 1.2
+  },
+  "smg_easy": {
+   "min": 0.2,
+   "max": 0.5,
+   "ramp_ms": 1000.0,
+   "near_cm": 300.0,
+   "near": 1.0,
+   "damage": 0.15,
+   "damage_sub": 0.15
+  },
+  "smg_hard": {
+   "min": 0.33,
+   "max": 0.5,
+   "ramp_ms": 1000.0,
+   "near_cm": 300.0,
+   "near": 1.0,
+   "damage": 0.25,
+   "damage_sub": 0.25
+  },
+  "sniper": {
+   "min": 1.0,
+   "max": 1.0,
+   "ramp_ms": 500.0,
+   "near_cm": 500.0,
+   "near": 0.5,
+   "damage": 0.5
+  },
+  "takeover_heavy": {
+   "min": 0.6,
+   "max": 0.7,
+   "ramp_ms": 3000.0,
+   "near_cm": 400.0,
+   "near": 0.7,
+   "damage": 0.5,
+   "damage_sub": 0.5
+  },
+  "takeover_heavy_blue": {
+   "min": 0.66,
+   "max": 0.77,
+   "ramp_ms": 2000.0,
+   "near_cm": 400.0,
+   "near": 0.77,
+   "damage": 0.55,
+   "damage_sub": 0.55
+  },
+  "takeover_heavy_gold": {
+   "min": 0.7986,
+   "max": 0.9317,
+   "ramp_ms": 3000.0,
+   "near_cm": 200.0,
+   "near": 0.9317,
+   "damage": 0.6655,
+   "damage_sub": 0.6655
+  },
+  "takeover_heavy_holo": {
+   "min": 0.87846,
+   "max": 1.0,
+   "ramp_ms": 3000.0,
+   "near_cm": 200.0,
+   "near": 1.0,
+   "damage": 0.73205,
+   "damage_sub": 0.73205
+  },
+  "takeover_heavy_red": {
+   "min": 0.726,
+   "max": 0.847,
+   "ramp_ms": 3000.0,
+   "near_cm": 200.0,
+   "near": 0.847,
+   "damage": 0.605,
+   "damage_sub": 0.605
+  },
+  "takeover_metalreaper": {
+   "min": 0.7,
+   "max": 0.8,
+   "ramp_ms": 2000.0,
+   "near_cm": 400.0,
+   "near": 0.6,
+   "damage": 0.5,
+   "damage_sub": 0.5
+  },
+  "takeover_sentinel": {
+   "min": 0.7,
+   "max": 0.8,
+   "ramp_ms": 2000.0,
+   "near_cm": 400.0,
+   "near": 0.7,
+   "damage": 0.5,
+   "damage_sub": 0.5
+  },
+  "takeover_sentinel_blue": {
+   "min": 0.77,
+   "max": 0.88,
+   "ramp_ms": 2000.0,
+   "near_cm": 400.0,
+   "near": 0.77,
+   "damage": 0.55,
+   "damage_sub": 0.55
+  },
+  "takeover_sentinel_gold": {
+   "min": 0.9317,
+   "max": 1.0,
+   "ramp_ms": 2000.0,
+   "near_cm": 400.0,
+   "near": 0.9317,
+   "damage": 0.6655,
+   "damage_sub": 0.6655
+  },
+  "takeover_sentinel_holo": {
+   "min": 1.0,
+   "max": 1.0,
+   "ramp_ms": 2000.0,
+   "near_cm": 400.0,
+   "near": 1.0,
+   "damage": 0.73205,
+   "damage_sub": 0.73205
+  },
+  "takeover_sentinel_red": {
+   "min": 0.847,
+   "max": 0.968,
+   "ramp_ms": 2000.0,
+   "near_cm": 400.0,
+   "near": 0.847,
+   "damage": 0.605,
+   "damage_sub": 0.605
+  },
+  "takeover_sr": {
+   "min": 1.0,
+   "max": 1.0,
+   "ramp_ms": 2000.0,
+   "near_cm": 300.0,
+   "near": 0.5,
+   "damage": 0.5,
+   "damage_sub": 0.5
+  },
+  "takeover_sr_blue": {
+   "min": 1.0,
+   "max": 1.0,
+   "ramp_ms": 2000.0,
+   "near_cm": 300.0,
+   "near": 1.0,
+   "damage": 0.9,
+   "damage_sub": 0.9
+  },
+  "takeover_sr_gold": {
+   "min": 1.0,
+   "max": 1.0,
+   "ramp_ms": 2000.0,
+   "near_cm": 300.0,
+   "near": 1.0,
+   "damage": 1.0,
+   "damage_sub": 1.0
+  },
+  "takeover_sr_holo": {
+   "min": 1.0,
+   "max": 1.0,
+   "ramp_ms": 2000.0,
+   "near_cm": 300.0,
+   "near": 1.0,
+   "damage": 1.0,
+   "damage_sub": 1.0
+  },
+  "takeover_sr_red": {
+   "min": 1.0,
+   "max": 1.0,
+   "ramp_ms": 2000.0,
+   "near_cm": 300.0,
+   "near": 1.0,
+   "damage": 0.9,
+   "damage_sub": 0.9
+  },
+  "tutorial": {
+   "min": 0.1,
+   "max": 0.2,
+   "ramp_ms": 1500.0,
+   "near_cm": 500.0,
+   "near": 1.0,
+   "damage": 0.1,
+   "damage_sub": 0.1
+  },
+  "tutorial_ally": {
+   "min": 0.6,
+   "max": 1.0,
+   "ramp_ms": 500.0,
+   "damage": 0.2,
+   "damage_sub": 0.2
+  },
+  "tutorial_metalreaper": {
+   "min": 0.15,
+   "max": 0.3,
+   "ramp_ms": 2000.0,
+   "near_cm": 400.0,
+   "near": 0.2,
+   "damage": 0.1,
+   "damage_sub": 0.1
+  },
+  "tutorial_shooter": {
+   "min": 0.25,
+   "max": 0.5,
+   "ramp_ms": 1500.0,
+   "near_cm": 500.0,
+   "near": 1.0,
+   "damage": 0.1,
+   "damage_sub": 0.1
+  },
+  "wolverine": {
+   "min": 0.99,
+   "max": 1.0,
+   "ramp_ms": 500.0,
+   "near_cm": 500.0,
+   "near": 1.0,
+   "damage": 10.0,
+   "damage_sub": 10.0
+  },
+  "zombie": {
+   "damage": 0.33,
+   "damage_sub": 0.33
+  }
+ }
+}

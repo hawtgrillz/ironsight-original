@@ -1,0 +1,133 @@
+{
+ "ctf_53_map01020.rep": {
+  "client": 4821,
+  "d0_len": [
+   38
+  ],
+  "d0_mode": 53,
+  "finish_len": [
+   15
+  ],
+  "map": "map01020",
+  "match_ms": 600000,
+  "mode": 53,
+  "records": 20621,
+  "server": 15800,
+  "sha256": "1c87c4289591d0b74ce719dbe12baf339659413e326aee4fccc3d8e7146a0b82",
+  "team_score_len": [
+   25
+  ]
+ },
+ "ffa_02_map01024.rep": {
+  "client": 11799,
+  "d0_len": [
+   38
+  ],
+  "d0_mode": 2,
+  "finish_len": [
+   15
+  ],
+  "map": "map01024",
+  "match_ms": 600000,
+  "mode": 2,
+  "records": 47267,
+  "server": 35467,
+  "sha256": "be80085d74cf8ec5dcf5050b7aab243978241d3b42e411959a6c619522376943",
+  "team_score_len": []
+ },
+ "gungame_55_map01001.rep": {
+  "client": 12133,
+  "d0_len": [
+   38
+  ],
+  "d0_mode": 55,
+  "finish_len": [
+   15
+  ],
+  "map": "map01001",
+  "match_ms": 600000,
+  "mode": 55,
+  "records": 41713,
+  "server": 29580,
+  "sha256": "68caa983bab920caa570b1d8ac450e145991e98941b7906f09ee9f484d03eac2",
+  "team_score_len": [
+   25
+  ]
+ },
+ "scp_14_map01027.rep": {
+  "client": 6733,
+  "d0_len": [
+   46
+  ],
+  "d0_mode": 14,
+  "finish_len": [
+   15
+  ],
+  "map": "map01027",
+  "match_ms": 0,
+  "mode": 14,
+  "records": 30147,
+  "server": 23414,
+  "sha256": "8338fb2357e33c127cd5c9978e379956da9d322f71f8c2269878e703e051f7e3",
+  "team_score_len": [
+   25
+  ]
+ },
+ "shotgun_tdm_70_map01019.rep": {
+  "client": 6534,
+  "d0_len": [
+   38
+  ],
+  "d0_mode": 70,
+  "finish_len": [
+   15
+  ],
+  "map": "map01019",
+  "match_ms": 600000,
+  "mode": 70,
+  "records": 25806,
+  "server": 19272,
+  "sha256": "3f2f2e9d271aa6526a78bbe44d22e4ee4fe8d4aa8ba34e571dd0c38e19b6e325",
+  "team_score_len": [
+   25
+  ]
+ },
+ "snd_05_map01025.rep": {
+  "client": 7964,
+  "d0_len": [
+   62
+  ],
+  "d0_mode": 5,
+  "finish_len": [
+   15
+  ],
+  "map": "map01025",
+  "match_ms": 0,
+  "mode": 5,
+  "records": 30208,
+  "server": 22244,
+  "sha256": "9d0018e73d17dd1eb2177bec1247d339feb63f21506c13f5f1d974aff56663da",
+  "team_score_len": [
+   25
+  ]
+ },
+ "tdm_01_map01019.rep": {
+  "client": 4931,
+  "d0_len": [
+   38
+  ],
+  "d0_mode": 1,
+  "finish_len": [
+   15
+  ],
+  "map": "map01019",
+  "match_ms": 720000,
+  "mode": 1,
+  "records": 23132,
+  "server": 18201,
+  "sha256": "d0fd9816c2ea752db604485725c23144b6f488a54683047adbd7d5866d03821d",
+  "team_score_len": [
+   25
+  ]
+ }
+}

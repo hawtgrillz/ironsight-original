@@ -1,0 +1,46 @@
+name: tests
+
+# A pull request runs the tests once (pull_request); a push runs them only
+# on main, so a branch with an open pull request isn't tested twice.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  unittest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -r requirements.txt
+      - name: Run the tests (a failed file once more alone)
+        run: |
+          set -o pipefail
+          python tests/run.py 2>&1 | tee test-output.txt
+      - name: Mark each failing test
+        if: failure()
+        shell: python
+        run: |
+          import os, re
+          out = open("test-output.txt", encoding="utf-8", errors="replace").read()
+          for block in re.split(r"^={50,}$", out, flags=re.M):
+              m = re.search(r"^(FAIL|ERROR): (\S+) \(([^)]+)\)", block, re.M)
+              if not m:
+                  continue
+              lines = [ln for ln in block.strip().splitlines() if ln.strip() and not ln.startswith("---")]
+              last = (lines[-1] if lines else "").replace("%", "%25").replace("\n", " ")[:400]
+              places = [(f, n) for f, n in re.findall(r'File "([^"]+)", line (\d+)', block)
+                        if os.path.abspath(f).startswith(os.getcwd())]
+              f, n = places[-1] if places else ("tests", "1")
+              print(f"::error file={os.path.relpath(f)},line={n},title={m.group(1)} {m.group(3)}::{last}")

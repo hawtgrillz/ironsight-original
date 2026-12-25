@@ -1,0 +1,2 @@
+# every file stays byte for byte as it is: the launcher checks some of them by their SHA-256
+* -text

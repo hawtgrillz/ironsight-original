@@ -1,0 +1,3293 @@
+{
+ "note": "Resource Takeover (23) from npc_spawn_group.xml sg_pvp_takeover, npc_property / npc_modifier / character_info, drop_pattern.xml and the maps' level files (tools/takeover_data.py); Island (1014) added Dec 13 from the current map_island.wpg (a player: no sentinels on Island)",
+ "item": 7007,
+ "groups": [
+  {
+   "group": 1,
+   "zone": "a",
+   "msg": "main_t_msg0",
+   "spawns": [
+    {
+     "prop": "npc_takeover_sentinel",
+     "modifier": "takeover_sentinel",
+     "count": 2,
+     "population": 2,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 400.0
+    },
+    {
+     "prop": "npc_takeover_heavy",
+     "modifier": "takeover_heavy",
+     "count": 1,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_medium",
+     "hp": 600.0
+    }
+   ]
+  },
+  {
+   "group": 2,
+   "zone": "b",
+   "msg": "main_t_msg1",
+   "spawns": [
+    {
+     "prop": "npc_takeover_sentinel",
+     "modifier": "takeover_sentinel",
+     "count": 2,
+     "population": 2,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 400.0
+    },
+    {
+     "prop": "npc_takeover_heavy",
+     "modifier": "takeover_heavy",
+     "count": 1,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_medium",
+     "hp": 600.0
+    }
+   ]
+  },
+  {
+   "group": 3,
+   "zone": "c",
+   "msg": "main_t_msg2",
+   "spawns": [
+    {
+     "prop": "npc_takeover_sr",
+     "modifier": "takeover_sr",
+     "count": 1,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 300.0
+    },
+    {
+     "prop": "npc_takeover_sentinel",
+     "modifier": "takeover_sentinel",
+     "count": 2,
+     "population": 2,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 400.0
+    },
+    {
+     "prop": "npc_takeover_heavy",
+     "modifier": "takeover_heavy",
+     "count": 1,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_medium",
+     "hp": 600.0
+    }
+   ]
+  },
+  {
+   "group": 4,
+   "zone": "e",
+   "msg": "main_t_msg3",
+   "spawns": [
+    {
+     "prop": "npc_takeover_sr",
+     "modifier": "takeover_sr",
+     "count": 1,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 300.0
+    },
+    {
+     "prop": "npc_takeover_sentinel",
+     "modifier": "takeover_sentinel",
+     "count": 2,
+     "population": 2,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 400.0
+    },
+    {
+     "prop": "npc_takeover_bomber",
+     "modifier": "AI_suv_bomber",
+     "count": 1,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 100.0
+    },
+    {
+     "prop": "npc_takeover_metalreaper",
+     "modifier": "takeover_metalreaper",
+     "count": 1,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_large",
+     "hp": 3000.0
+    }
+   ]
+  },
+  {
+   "group": 5,
+   "zone": "a",
+   "msg": "main_t_msg0",
+   "spawns": [
+    {
+     "prop": "npc_takeover_sentinel_blue",
+     "modifier": "takeover_sentinel_blue",
+     "count": 2,
+     "population": 2,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 500.0
+    },
+    {
+     "prop": "npc_takeover_heavy_blue",
+     "modifier": "takeover_heavy_blue",
+     "count": 1,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_medium",
+     "hp": 700.0
+    }
+   ]
+  },
+  {
+   "group": 6,
+   "zone": "b",
+   "msg": "main_t_msg1",
+   "spawns": [
+    {
+     "prop": "npc_takeover_sentinel_blue",
+     "modifier": "takeover_sentinel_blue",
+     "count": 2,
+     "population": 2,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 500.0
+    },
+    {
+     "prop": "npc_takeover_heavy_blue",
+     "modifier": "takeover_heavy_blue",
+     "count": 1,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_medium",
+     "hp": 700.0
+    }
+   ]
+  },
+  {
+   "group": 7,
+   "zone": "c",
+   "msg": "main_t_msg2",
+   "spawns": [
+    {
+     "prop": "npc_takeover_sr_blue",
+     "modifier": "takeover_sr_blue",
+     "count": 1,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 500.0
+    },
+    {
+     "prop": "npc_takeover_sentinel_blue",
+     "modifier": "takeover_sentinel_blue",
+     "count": 2,
+     "population": 2,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 500.0
+    },
+    {
+     "prop": "npc_takeover_heavy_blue",
+     "modifier": "takeover_heavy_blue",
+     "count": 1,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_medium",
+     "hp": 700.0
+    }
+   ]
+  },
+  {
+   "group": 8,
+   "zone": "e",
+   "msg": "main_t_msg3",
+   "spawns": [
+    {
+     "prop": "npc_takeover_sr_blue",
+     "modifier": "takeover_sr_blue",
+     "count": 1,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 500.0
+    },
+    {
+     "prop": "npc_takeover_sentinel_blue",
+     "modifier": "takeover_sentinel_blue",
+     "count": 3,
+     "population": 3,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 500.0
+    },
+    {
+     "prop": "npc_takeover_bomber",
+     "modifier": "AI_suv_bomber",
+     "count": 2,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 100.0
+    },
+    {
+     "prop": "npc_takeover_metalreaper",
+     "modifier": "takeover_metalreaper",
+     "count": 1,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_large2",
+     "hp": 3000.0
+    }
+   ]
+  },
+  {
+   "group": 9,
+   "zone": "a",
+   "msg": "main_t_msg0",
+   "spawns": [
+    {
+     "prop": "npc_takeover_sentinel_red",
+     "modifier": "takeover_sentinel_red",
+     "count": 2,
+     "population": 2,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 600.0
+    },
+    {
+     "prop": "npc_takeover_heavy_red",
+     "modifier": "takeover_heavy_red",
+     "count": 1,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_medium",
+     "hp": 900.0
+    }
+   ]
+  },
+  {
+   "group": 10,
+   "zone": "b",
+   "msg": "main_t_msg1",
+   "spawns": [
+    {
+     "prop": "npc_takeover_sentinel_red",
+     "modifier": "takeover_sentinel_red",
+     "count": 2,
+     "population": 2,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 600.0
+    },
+    {
+     "prop": "npc_takeover_heavy_red",
+     "modifier": "takeover_heavy_red",
+     "count": 1,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_medium",
+     "hp": 900.0
+    }
+   ]
+  },
+  {
+   "group": 11,
+   "zone": "c",
+   "msg": "main_t_msg2",
+   "spawns": [
+    {
+     "prop": "npc_takeover_sr_red",
+     "modifier": "takeover_sr_red",
+     "count": 1,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 600.0
+    },
+    {
+     "prop": "npc_takeover_sentinel_red",
+     "modifier": "takeover_sentinel_red",
+     "count": 2,
+     "population": 2,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 600.0
+    },
+    {
+     "prop": "npc_takeover_heavy_red",
+     "modifier": "takeover_heavy_red",
+     "count": 1,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_medium",
+     "hp": 900.0
+    }
+   ]
+  },
+  {
+   "group": 12,
+   "zone": "e",
+   "msg": "main_t_msg3",
+   "spawns": [
+    {
+     "prop": "npc_takeover_sr_red",
+     "modifier": "takeover_sr_red",
+     "count": 1,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 600.0
+    },
+    {
+     "prop": "npc_takeover_sentinel_red",
+     "modifier": "takeover_sentinel_red",
+     "count": 2,
+     "population": 2,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 600.0
+    },
+    {
+     "prop": "npc_takeover_bomber",
+     "modifier": "AI_suv_bomber",
+     "count": 3,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 100.0
+    },
+    {
+     "prop": "npc_takeover_metalreaper",
+     "modifier": "takeover_metalreaper",
+     "count": 1,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_large3",
+     "hp": 3000.0
+    }
+   ]
+  },
+  {
+   "group": 13,
+   "zone": "a",
+   "msg": "main_t_msg0",
+   "spawns": [
+    {
+     "prop": "npc_takeover_sentinel_gold",
+     "modifier": "takeover_sentinel_gold",
+     "count": 4,
+     "population": 4,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 800.0
+    },
+    {
+     "prop": "npc_takeover_heavy_gold",
+     "modifier": "takeover_heavy_gold",
+     "count": 1,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_medium",
+     "hp": 1100.0
+    }
+   ]
+  },
+  {
+   "group": 14,
+   "zone": "b",
+   "msg": "main_t_msg1",
+   "spawns": [
+    {
+     "prop": "npc_takeover_sentinel_gold",
+     "modifier": "takeover_sentinel_gold",
+     "count": 2,
+     "population": 2,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 800.0
+    },
+    {
+     "prop": "npc_takeover_heavy_gold",
+     "modifier": "takeover_heavy_gold",
+     "count": 2,
+     "population": 2,
+     "delay": 15.0,
+     "drop": "trinitum_medium",
+     "hp": 1100.0
+    }
+   ]
+  },
+  {
+   "group": 15,
+   "zone": "c",
+   "msg": "main_t_msg2",
+   "spawns": [
+    {
+     "prop": "npc_takeover_sr_gold",
+     "modifier": "takeover_sr_gold",
+     "count": 1,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 800.0
+    },
+    {
+     "prop": "npc_takeover_sentinel_gold",
+     "modifier": "takeover_sentinel_gold",
+     "count": 4,
+     "population": 4,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 800.0
+    },
+    {
+     "prop": "npc_takeover_heavy_gold",
+     "modifier": "takeover_heavy_gold",
+     "count": 1,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_medium",
+     "hp": 1100.0
+    }
+   ]
+  },
+  {
+   "group": 16,
+   "zone": "e",
+   "msg": "main_t_msg3",
+   "spawns": [
+    {
+     "prop": "npc_takeover_sr_gold",
+     "modifier": "takeover_sr_gold",
+     "count": 1,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 800.0
+    },
+    {
+     "prop": "npc_takeover_sentinel_gold",
+     "modifier": "takeover_sentinel_gold",
+     "count": 2,
+     "population": 2,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 800.0
+    },
+    {
+     "prop": "npc_takeover_bomber",
+     "modifier": "AI_suv_bomber",
+     "count": 4,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 100.0
+    },
+    {
+     "prop": "npc_takeover_metalreaper",
+     "modifier": "takeover_metalreaper",
+     "count": 1,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_large3",
+     "hp": 3000.0
+    }
+   ]
+  },
+  {
+   "group": 17,
+   "zone": "a",
+   "msg": "main_t_msg0",
+   "spawns": [
+    {
+     "prop": "npc_takeover_sentinel_holo",
+     "modifier": "takeover_sentinel_holo",
+     "count": 4,
+     "population": 4,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 1000.0
+    },
+    {
+     "prop": "npc_takeover_heavy_holo",
+     "modifier": "takeover_heavy_holo",
+     "count": 1,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_medium",
+     "hp": 1500.0
+    }
+   ]
+  },
+  {
+   "group": 18,
+   "zone": "b",
+   "msg": "main_t_msg1",
+   "spawns": [
+    {
+     "prop": "npc_takeover_sentinel_holo",
+     "modifier": "takeover_sentinel_holo",
+     "count": 2,
+     "population": 2,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 1000.0
+    },
+    {
+     "prop": "npc_takeover_heavy_holo",
+     "modifier": "takeover_heavy_holo",
+     "count": 2,
+     "population": 2,
+     "delay": 15.0,
+     "drop": "trinitum_medium",
+     "hp": 1500.0
+    }
+   ]
+  },
+  {
+   "group": 19,
+   "zone": "c",
+   "msg": "main_t_msg2",
+   "spawns": [
+    {
+     "prop": "npc_takeover_sr_holo",
+     "modifier": "takeover_sr_holo",
+     "count": 1,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 1000.0
+    },
+    {
+     "prop": "npc_takeover_sentinel_holo",
+     "modifier": "takeover_sentinel_holo",
+     "count": 4,
+     "population": 4,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 1000.0
+    },
+    {
+     "prop": "npc_takeover_heavy_holo",
+     "modifier": "takeover_heavy_holo",
+     "count": 1,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_medium",
+     "hp": 1500.0
+    }
+   ]
+  },
+  {
+   "group": 20,
+   "zone": "e",
+   "msg": "main_t_msg3",
+   "spawns": [
+    {
+     "prop": "npc_takeover_sr_holo",
+     "modifier": "takeover_sr_holo",
+     "count": 1,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 1000.0
+    },
+    {
+     "prop": "npc_takeover_heavy_holo",
+     "modifier": "takeover_heavy_holo",
+     "count": 2,
+     "population": 2,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 1500.0
+    },
+    {
+     "prop": "npc_takeover_bomber",
+     "modifier": "AI_suv_bomber",
+     "count": 4,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 100.0
+    },
+    {
+     "prop": "npc_takeover_metalreaper",
+     "modifier": "takeover_metalreaper",
+     "count": 1,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_large3",
+     "hp": 3000.0
+    }
+   ]
+  },
+  {
+   "group": 21,
+   "zone": "a",
+   "msg": "main_t_msg0",
+   "spawns": [
+    {
+     "prop": "npc_takeover_sentinel_holo",
+     "modifier": "takeover_sentinel_holo",
+     "count": 4,
+     "population": 4,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 1000.0
+    },
+    {
+     "prop": "npc_takeover_heavy_holo",
+     "modifier": "takeover_heavy_holo",
+     "count": 1,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_medium",
+     "hp": 1500.0
+    }
+   ]
+  },
+  {
+   "group": 22,
+   "zone": "b",
+   "msg": "main_t_msg1",
+   "spawns": [
+    {
+     "prop": "npc_takeover_sentinel_holo",
+     "modifier": "takeover_sentinel_holo",
+     "count": 2,
+     "population": 2,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 1000.0
+    },
+    {
+     "prop": "npc_takeover_heavy_holo",
+     "modifier": "takeover_heavy_holo",
+     "count": 2,
+     "population": 2,
+     "delay": 15.0,
+     "drop": "trinitum_medium",
+     "hp": 1500.0
+    }
+   ]
+  },
+  {
+   "group": 23,
+   "zone": "c",
+   "msg": "main_t_msg2",
+   "spawns": [
+    {
+     "prop": "npc_takeover_sr_holo",
+     "modifier": "takeover_sr_holo",
+     "count": 2,
+     "population": 2,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 1000.0
+    },
+    {
+     "prop": "npc_takeover_sentinel_holo",
+     "modifier": "takeover_sentinel_holo",
+     "count": 4,
+     "population": 4,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 1000.0
+    },
+    {
+     "prop": "npc_takeover_heavy_holo",
+     "modifier": "takeover_heavy_holo",
+     "count": 1,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_medium",
+     "hp": 1500.0
+    }
+   ]
+  },
+  {
+   "group": 24,
+   "zone": "e",
+   "msg": "main_t_msg3",
+   "spawns": [
+    {
+     "prop": "npc_takeover_sr_holo",
+     "modifier": "takeover_sr_holo",
+     "count": 1,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 1000.0
+    },
+    {
+     "prop": "npc_takeover_sentinel_holo",
+     "modifier": "takeover_sentinel_holo",
+     "count": 2,
+     "population": 2,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 1000.0
+    },
+    {
+     "prop": "npc_takeover_bomber",
+     "modifier": "AI_suv_bomber",
+     "count": 4,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 100.0
+    },
+    {
+     "prop": "npc_takeover_metalreaper",
+     "modifier": "takeover_metalreaper",
+     "count": 1,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_large3",
+     "hp": 3000.0
+    }
+   ]
+  },
+  {
+   "group": 25,
+   "zone": "a",
+   "msg": "main_t_msg0",
+   "spawns": [
+    {
+     "prop": "npc_takeover_sentinel_holo",
+     "modifier": "takeover_sentinel_holo",
+     "count": 4,
+     "population": 4,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 1000.0
+    },
+    {
+     "prop": "npc_takeover_heavy_holo",
+     "modifier": "takeover_heavy_holo",
+     "count": 1,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_medium",
+     "hp": 1500.0
+    }
+   ]
+  },
+  {
+   "group": 26,
+   "zone": "b",
+   "msg": "main_t_msg1",
+   "spawns": [
+    {
+     "prop": "npc_takeover_sentinel_holo",
+     "modifier": "takeover_sentinel_holo",
+     "count": 2,
+     "population": 2,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 1000.0
+    },
+    {
+     "prop": "npc_takeover_heavy_holo",
+     "modifier": "takeover_heavy_holo",
+     "count": 2,
+     "population": 2,
+     "delay": 15.0,
+     "drop": "trinitum_medium",
+     "hp": 1500.0
+    }
+   ]
+  },
+  {
+   "group": 27,
+   "zone": "c",
+   "msg": "main_t_msg2",
+   "spawns": [
+    {
+     "prop": "npc_takeover_sr_holo",
+     "modifier": "takeover_sr_holo",
+     "count": 2,
+     "population": 2,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 1000.0
+    },
+    {
+     "prop": "npc_takeover_sentinel_holo",
+     "modifier": "takeover_sentinel_holo",
+     "count": 4,
+     "population": 4,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 1000.0
+    },
+    {
+     "prop": "npc_takeover_heavy_holo",
+     "modifier": "takeover_heavy_holo",
+     "count": 1,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_medium",
+     "hp": 1500.0
+    }
+   ]
+  },
+  {
+   "group": 28,
+   "zone": "e",
+   "msg": "main_t_msg3",
+   "spawns": [
+    {
+     "prop": "npc_takeover_sr_holo",
+     "modifier": "takeover_sr_holo",
+     "count": 1,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 1000.0
+    },
+    {
+     "prop": "npc_takeover_sentinel_holo",
+     "modifier": "takeover_sentinel_holo",
+     "count": 2,
+     "population": 2,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 1000.0
+    },
+    {
+     "prop": "npc_takeover_bomber",
+     "modifier": "AI_suv_bomber",
+     "count": 4,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 100.0
+    },
+    {
+     "prop": "npc_takeover_metalreaper",
+     "modifier": "takeover_metalreaper",
+     "count": 1,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_large3",
+     "hp": 3000.0
+    }
+   ]
+  },
+  {
+   "group": 29,
+   "zone": "a",
+   "msg": "main_t_msg0",
+   "spawns": [
+    {
+     "prop": "npc_takeover_sentinel_holo",
+     "modifier": "takeover_sentinel_holo",
+     "count": 4,
+     "population": 4,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 1000.0
+    },
+    {
+     "prop": "npc_takeover_heavy_holo",
+     "modifier": "takeover_heavy_holo",
+     "count": 2,
+     "population": 2,
+     "delay": 15.0,
+     "drop": "trinitum_medium",
+     "hp": 1500.0
+    }
+   ]
+  },
+  {
+   "group": 30,
+   "zone": "b",
+   "msg": "main_t_msg1",
+   "spawns": [
+    {
+     "prop": "npc_takeover_sentinel_holo",
+     "modifier": "takeover_sentinel_holo",
+     "count": 4,
+     "population": 4,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 1000.0
+    },
+    {
+     "prop": "npc_takeover_heavy_holo",
+     "modifier": "takeover_heavy_holo",
+     "count": 2,
+     "population": 2,
+     "delay": 15.0,
+     "drop": "trinitum_medium",
+     "hp": 1500.0
+    }
+   ]
+  },
+  {
+   "group": 31,
+   "zone": "c",
+   "msg": "main_t_msg2",
+   "spawns": [
+    {
+     "prop": "npc_takeover_sr_holo",
+     "modifier": "takeover_sr_holo",
+     "count": 2,
+     "population": 2,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 1000.0
+    },
+    {
+     "prop": "npc_takeover_sentinel_holo",
+     "modifier": "takeover_sentinel_holo",
+     "count": 4,
+     "population": 4,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 1000.0
+    },
+    {
+     "prop": "npc_takeover_heavy_holo",
+     "modifier": "takeover_heavy_holo",
+     "count": 2,
+     "population": 2,
+     "delay": 15.0,
+     "drop": "trinitum_medium",
+     "hp": 1500.0
+    }
+   ]
+  },
+  {
+   "group": 32,
+   "zone": "e",
+   "msg": "main_t_msg3",
+   "spawns": [
+    {
+     "prop": "npc_takeover_sr_holo",
+     "modifier": "takeover_sr_holo",
+     "count": 1,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 1000.0
+    },
+    {
+     "prop": "npc_takeover_sentinel_holo",
+     "modifier": "takeover_sentinel_holo",
+     "count": 2,
+     "population": 2,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 1000.0
+    },
+    {
+     "prop": "npc_takeover_bomber",
+     "modifier": "AI_suv_bomber",
+     "count": 5,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 100.0
+    },
+    {
+     "prop": "npc_takeover_metalreaper",
+     "modifier": "takeover_metalreaper",
+     "count": 1,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_large3",
+     "hp": 3000.0
+    }
+   ]
+  },
+  {
+   "group": 33,
+   "zone": "a",
+   "msg": "main_t_msg0",
+   "spawns": [
+    {
+     "prop": "npc_takeover_sentinel_holo",
+     "modifier": "takeover_sentinel_holo",
+     "count": 4,
+     "population": 4,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 1000.0
+    },
+    {
+     "prop": "npc_takeover_heavy_holo",
+     "modifier": "takeover_heavy_holo",
+     "count": 2,
+     "population": 2,
+     "delay": 15.0,
+     "drop": "trinitum_medium",
+     "hp": 1500.0
+    }
+   ]
+  },
+  {
+   "group": 34,
+   "zone": "b",
+   "msg": "main_t_msg1",
+   "spawns": [
+    {
+     "prop": "npc_takeover_sentinel_holo",
+     "modifier": "takeover_sentinel_holo",
+     "count": 4,
+     "population": 4,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 1000.0
+    },
+    {
+     "prop": "npc_takeover_heavy_holo",
+     "modifier": "takeover_heavy_holo",
+     "count": 2,
+     "population": 2,
+     "delay": 15.0,
+     "drop": "trinitum_medium",
+     "hp": 1500.0
+    }
+   ]
+  },
+  {
+   "group": 35,
+   "zone": "c",
+   "msg": "main_t_msg2",
+   "spawns": [
+    {
+     "prop": "npc_takeover_sr_holo",
+     "modifier": "takeover_sr_holo",
+     "count": 2,
+     "population": 2,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 1000.0
+    },
+    {
+     "prop": "npc_takeover_sentinel_holo",
+     "modifier": "takeover_sentinel_holo",
+     "count": 4,
+     "population": 4,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 1000.0
+    },
+    {
+     "prop": "npc_takeover_heavy_holo",
+     "modifier": "takeover_heavy_holo",
+     "count": 2,
+     "population": 2,
+     "delay": 15.0,
+     "drop": "trinitum_medium",
+     "hp": 1500.0
+    }
+   ]
+  },
+  {
+   "group": 36,
+   "zone": "e",
+   "msg": "main_t_msg3",
+   "spawns": [
+    {
+     "prop": "npc_takeover_sr_holo",
+     "modifier": "takeover_sr_holo",
+     "count": 1,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 1000.0
+    },
+    {
+     "prop": "npc_takeover_sentinel_holo",
+     "modifier": "takeover_sentinel_holo",
+     "count": 2,
+     "population": 2,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 1000.0
+    },
+    {
+     "prop": "npc_takeover_bomber",
+     "modifier": "AI_suv_bomber",
+     "count": 5,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 100.0
+    },
+    {
+     "prop": "npc_takeover_metalreaper",
+     "modifier": "takeover_metalreaper",
+     "count": 1,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_large3",
+     "hp": 3000.0
+    }
+   ]
+  },
+  {
+   "group": 37,
+   "zone": "a",
+   "msg": "main_t_msg0",
+   "spawns": [
+    {
+     "prop": "npc_takeover_sentinel_holo",
+     "modifier": "takeover_sentinel_holo",
+     "count": 4,
+     "population": 4,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 1000.0
+    },
+    {
+     "prop": "npc_takeover_heavy_holo",
+     "modifier": "takeover_heavy_holo",
+     "count": 2,
+     "population": 2,
+     "delay": 15.0,
+     "drop": "trinitum_medium",
+     "hp": 1500.0
+    }
+   ]
+  },
+  {
+   "group": 38,
+   "zone": "b",
+   "msg": "main_t_msg1",
+   "spawns": [
+    {
+     "prop": "npc_takeover_sentinel_holo",
+     "modifier": "takeover_sentinel_holo",
+     "count": 4,
+     "population": 4,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 1000.0
+    },
+    {
+     "prop": "npc_takeover_heavy_holo",
+     "modifier": "takeover_heavy_holo",
+     "count": 2,
+     "population": 2,
+     "delay": 15.0,
+     "drop": "trinitum_medium",
+     "hp": 1500.0
+    }
+   ]
+  },
+  {
+   "group": 39,
+   "zone": "c",
+   "msg": "main_t_msg2",
+   "spawns": [
+    {
+     "prop": "npc_takeover_sr_holo",
+     "modifier": "takeover_sr_holo",
+     "count": 2,
+     "population": 2,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 1000.0
+    },
+    {
+     "prop": "npc_takeover_sentinel_holo",
+     "modifier": "takeover_sentinel_holo",
+     "count": 4,
+     "population": 4,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 1000.0
+    },
+    {
+     "prop": "npc_takeover_heavy_holo",
+     "modifier": "takeover_heavy_holo",
+     "count": 2,
+     "population": 2,
+     "delay": 15.0,
+     "drop": "trinitum_medium",
+     "hp": 1500.0
+    }
+   ]
+  },
+  {
+   "group": 40,
+   "zone": "e",
+   "msg": "main_t_msg3",
+   "spawns": [
+    {
+     "prop": "npc_takeover_sr_holo",
+     "modifier": "takeover_sr_holo",
+     "count": 1,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 1000.0
+    },
+    {
+     "prop": "npc_takeover_sentinel_holo",
+     "modifier": "takeover_sentinel_holo",
+     "count": 2,
+     "population": 2,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 1000.0
+    },
+    {
+     "prop": "npc_takeover_bomber",
+     "modifier": "AI_suv_bomber",
+     "count": 5,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 100.0
+    },
+    {
+     "prop": "npc_takeover_metalreaper",
+     "modifier": "takeover_metalreaper",
+     "count": 1,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_large3",
+     "hp": 3000.0
+    }
+   ]
+  },
+  {
+   "group": 41,
+   "zone": "a",
+   "msg": "main_t_msg0",
+   "spawns": [
+    {
+     "prop": "npc_takeover_sentinel_holo",
+     "modifier": "takeover_sentinel_holo",
+     "count": 4,
+     "population": 4,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 1000.0
+    },
+    {
+     "prop": "npc_takeover_heavy_holo",
+     "modifier": "takeover_heavy_holo",
+     "count": 2,
+     "population": 2,
+     "delay": 15.0,
+     "drop": "trinitum_medium",
+     "hp": 1500.0
+    }
+   ]
+  },
+  {
+   "group": 42,
+   "zone": "b",
+   "msg": "main_t_msg1",
+   "spawns": [
+    {
+     "prop": "npc_takeover_sentinel_holo",
+     "modifier": "takeover_sentinel_holo",
+     "count": 4,
+     "population": 4,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 1000.0
+    },
+    {
+     "prop": "npc_takeover_heavy_holo",
+     "modifier": "takeover_heavy_holo",
+     "count": 2,
+     "population": 2,
+     "delay": 15.0,
+     "drop": "trinitum_medium",
+     "hp": 1500.0
+    }
+   ]
+  },
+  {
+   "group": 43,
+   "zone": "c",
+   "msg": "main_t_msg2",
+   "spawns": [
+    {
+     "prop": "npc_takeover_sr_holo",
+     "modifier": "takeover_sr_holo",
+     "count": 2,
+     "population": 2,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 1000.0
+    },
+    {
+     "prop": "npc_takeover_sentinel_holo",
+     "modifier": "takeover_sentinel_holo",
+     "count": 4,
+     "population": 4,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 1000.0
+    },
+    {
+     "prop": "npc_takeover_heavy_holo",
+     "modifier": "takeover_heavy_holo",
+     "count": 2,
+     "population": 2,
+     "delay": 15.0,
+     "drop": "trinitum_medium",
+     "hp": 1500.0
+    }
+   ]
+  },
+  {
+   "group": 44,
+   "zone": "e",
+   "msg": "main_t_msg3",
+   "spawns": [
+    {
+     "prop": "npc_takeover_sr_holo",
+     "modifier": "takeover_sr_holo",
+     "count": 1,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 1000.0
+    },
+    {
+     "prop": "npc_takeover_sentinel_holo",
+     "modifier": "takeover_sentinel_holo",
+     "count": 2,
+     "population": 2,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 1000.0
+    },
+    {
+     "prop": "npc_takeover_bomber",
+     "modifier": "AI_suv_bomber",
+     "count": 5,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 100.0
+    },
+    {
+     "prop": "npc_takeover_metalreaper",
+     "modifier": "takeover_metalreaper",
+     "count": 1,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_large3",
+     "hp": 3000.0
+    }
+   ]
+  },
+  {
+   "group": 45,
+   "zone": "a",
+   "msg": "main_t_msg0",
+   "spawns": [
+    {
+     "prop": "npc_takeover_sentinel_holo",
+     "modifier": "takeover_sentinel_holo",
+     "count": 4,
+     "population": 4,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 1000.0
+    },
+    {
+     "prop": "npc_takeover_heavy_holo",
+     "modifier": "takeover_heavy_holo",
+     "count": 2,
+     "population": 2,
+     "delay": 15.0,
+     "drop": "trinitum_medium",
+     "hp": 1500.0
+    }
+   ]
+  },
+  {
+   "group": 46,
+   "zone": "b",
+   "msg": "main_t_msg1",
+   "spawns": [
+    {
+     "prop": "npc_takeover_sentinel_holo",
+     "modifier": "takeover_sentinel_holo",
+     "count": 4,
+     "population": 4,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 1000.0
+    },
+    {
+     "prop": "npc_takeover_heavy_holo",
+     "modifier": "takeover_heavy_holo",
+     "count": 2,
+     "population": 2,
+     "delay": 15.0,
+     "drop": "trinitum_medium",
+     "hp": 1500.0
+    }
+   ]
+  },
+  {
+   "group": 47,
+   "zone": "c",
+   "msg": "main_t_msg2",
+   "spawns": [
+    {
+     "prop": "npc_takeover_sr_holo",
+     "modifier": "takeover_sr_holo",
+     "count": 2,
+     "population": 2,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 1000.0
+    },
+    {
+     "prop": "npc_takeover_sentinel_holo",
+     "modifier": "takeover_sentinel_holo",
+     "count": 4,
+     "population": 4,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 1000.0
+    },
+    {
+     "prop": "npc_takeover_heavy_holo",
+     "modifier": "takeover_heavy_holo",
+     "count": 2,
+     "population": 2,
+     "delay": 15.0,
+     "drop": "trinitum_medium",
+     "hp": 1500.0
+    }
+   ]
+  },
+  {
+   "group": 48,
+   "zone": "e",
+   "msg": "main_t_msg3",
+   "spawns": [
+    {
+     "prop": "npc_takeover_sr_holo",
+     "modifier": "takeover_sr_holo",
+     "count": 1,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 1000.0
+    },
+    {
+     "prop": "npc_takeover_sentinel_holo",
+     "modifier": "takeover_sentinel_holo",
+     "count": 2,
+     "population": 2,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 1000.0
+    },
+    {
+     "prop": "npc_takeover_bomber",
+     "modifier": "AI_suv_bomber",
+     "count": 5,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_small",
+     "hp": 100.0
+    },
+    {
+     "prop": "npc_takeover_metalreaper",
+     "modifier": "takeover_metalreaper",
+     "count": 1,
+     "population": 1,
+     "delay": 15.0,
+     "drop": "trinitum_large3",
+     "hp": 3000.0
+    }
+   ]
+  }
+ ],
+ "props": {
+  "npc_takeover_sentinel": {
+   "char": 10007,
+   "gun": 5,
+   "secondary": 181,
+   "behavior": "takeover_sentinel"
+  },
+  "npc_takeover_heavy": {
+   "char": 10009,
+   "gun": 154,
+   "secondary": 181,
+   "behavior": "takeover_heavy"
+  },
+  "npc_takeover_metalreaper": {
+   "char": 10005,
+   "gun": 9101,
+   "secondary": 9100,
+   "behavior": "takeover_metalreaper"
+  },
+  "npc_takeover_sentinel_blue": {
+   "char": 10028,
+   "gun": 5,
+   "secondary": 181,
+   "behavior": "takeover_sentinel"
+  },
+  "npc_takeover_sentinel_red": {
+   "char": 10027,
+   "gun": 7,
+   "secondary": 181,
+   "behavior": "takeover_sentinel"
+  },
+  "npc_takeover_sentinel_gold": {
+   "char": 10033,
+   "gun": 18,
+   "secondary": 181,
+   "behavior": "takeover_sentinel"
+  },
+  "npc_takeover_sentinel_holo": {
+   "char": 10030,
+   "gun": 12,
+   "secondary": 181,
+   "behavior": "takeover_sentinel"
+  },
+  "npc_takeover_heavy_blue": {
+   "char": 10036,
+   "gun": 154,
+   "secondary": 185,
+   "behavior": "takeover_heavy"
+  },
+  "npc_takeover_heavy_red": {
+   "char": 10035,
+   "gun": 155,
+   "secondary": 185,
+   "behavior": "takeover_heavy"
+  },
+  "npc_takeover_heavy_gold": {
+   "char": 10037,
+   "gun": 151,
+   "secondary": 185,
+   "behavior": "takeover_heavy"
+  },
+  "npc_takeover_heavy_holo": {
+   "char": 10038,
+   "gun": 150,
+   "secondary": 185,
+   "behavior": "takeover_heavy"
+  },
+  "npc_takeover_bomber": {
+   "char": 10015,
+   "gun": 203,
+   "secondary": 0,
+   "behavior": "survival_bomber"
+  },
+  "npc_takeover_sr": {
+   "char": 10007,
+   "gun": 119,
+   "secondary": 181,
+   "behavior": "takeover_sr"
+  },
+  "npc_takeover_sr_blue": {
+   "char": 10028,
+   "gun": 112,
+   "secondary": 181,
+   "behavior": "takeover_sr"
+  },
+  "npc_takeover_sr_red": {
+   "char": 10027,
+   "gun": 124,
+   "secondary": 181,
+   "behavior": "takeover_sr"
+  },
+  "npc_takeover_sr_gold": {
+   "char": 10033,
+   "gun": 125,
+   "secondary": 181,
+   "behavior": "takeover_sr"
+  },
+  "npc_takeover_sr_holo": {
+   "char": 10030,
+   "gun": 118,
+   "secondary": 181,
+   "behavior": "takeover_sr"
+  }
+ },
+ "drops": {
+  "trinitum_small": 1,
+  "trinitum_medium": 2,
+  "trinitum_large": 6,
+  "trinitum_large2": 10,
+  "trinitum_large3": 15
+ },
+ "maps": {
+  "1017": {
+   "zones": {
+    "a": {
+     "pos": [
+      -2921.4,
+      475.0,
+      -556.2
+     ],
+     "yaw": -0.0,
+     "half": [
+      450.0,
+      50.0,
+      450.0
+     ]
+    },
+    "b": {
+     "pos": [
+      3.9,
+      476.6,
+      -73.4
+     ],
+     "yaw": 25.0,
+     "half": [
+      425.0,
+      62.5,
+      325.0
+     ]
+    },
+    "c": {
+     "pos": [
+      3900.0,
+      135.0,
+      -175.0
+     ],
+     "yaw": 180.0,
+     "half": [
+      504.0,
+      62.5,
+      537.5
+     ]
+    },
+    "e": {
+     "pos": [
+      1165.2,
+      235.9,
+      -730.5
+     ],
+     "yaw": 15.0,
+     "half": [
+      400.0,
+      122.5,
+      400.0
+     ]
+    }
+   },
+   "hud": {
+    "a": {
+     "pos": [
+      -2937.1,
+      666.0,
+      -558.9
+     ],
+     "yaw": 0.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    },
+    "b": {
+     "pos": [
+      4.6,
+      671.6,
+      -72.1
+     ],
+     "yaw": 25.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    },
+    "c": {
+     "pos": [
+      3876.9,
+      329.2,
+      -207.4
+     ],
+     "yaw": 90.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    },
+    "e": {
+     "pos": [
+      1163.4,
+      440.0,
+      -723.7
+     ],
+     "yaw": 15.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    }
+   }
+  },
+  "1013": {
+   "zones": {
+    "a": {
+     "pos": [
+      3609.3,
+      341.9,
+      1225.1
+     ],
+     "yaw": 0.0,
+     "half": [
+      500.0,
+      50.0,
+      500.0
+     ]
+    },
+    "b": {
+     "pos": [
+      468.6,
+      340.4,
+      461.8
+     ],
+     "yaw": 50.0,
+     "half": [
+      500.0,
+      85.0,
+      500.0
+     ]
+    },
+    "c": {
+     "pos": [
+      -1254.8,
+      348.0,
+      -2254.6
+     ],
+     "yaw": 45.0,
+     "half": [
+      500.0,
+      99.0,
+      500.0
+     ]
+    },
+    "e": {
+     "pos": [
+      1347.2,
+      340.8,
+      -203.7
+     ],
+     "yaw": 50.0,
+     "half": [
+      600.0,
+      75.0,
+      600.0
+     ]
+    }
+   },
+   "hud": {
+    "a": {
+     "pos": [
+      3548.9,
+      567.0,
+      1243.2
+     ],
+     "yaw": 0.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    },
+    "b": {
+     "pos": [
+      457.2,
+      530.4,
+      463.2
+     ],
+     "yaw": 50.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    },
+    "c": {
+     "pos": [
+      -1306.4,
+      560.0,
+      -2307.2
+     ],
+     "yaw": 45.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    },
+    "e": {
+     "pos": [
+      1375.0,
+      565.0,
+      -200.3
+     ],
+     "yaw": 0.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    }
+   }
+  },
+  "1020": {
+   "zones": {
+    "a": {
+     "pos": [
+      -2696.5,
+      222.0,
+      72.9
+     ],
+     "yaw": -0.0,
+     "half": [
+      580.0,
+      99.0,
+      762.5
+     ]
+    },
+    "b": {
+     "pos": [
+      2023.6,
+      35.0,
+      18.5
+     ],
+     "yaw": -0.0,
+     "half": [
+      400.0,
+      85.0,
+      400.0
+     ]
+    },
+    "c": {
+     "pos": [
+      3858.0,
+      32.0,
+      -194.6
+     ],
+     "yaw": 0.0,
+     "half": [
+      500.0,
+      50.0,
+      500.0
+     ]
+    },
+    "e": {
+     "pos": [
+      0.0,
+      20.0,
+      120.0
+     ],
+     "yaw": 90.0,
+     "half": [
+      355.0,
+      75.0,
+      294.5
+     ]
+    }
+   },
+   "hud": {
+    "a": {
+     "pos": [
+      -2710.1,
+      404.0,
+      57.2
+     ],
+     "yaw": 0.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    },
+    "b": {
+     "pos": [
+      2022.0,
+      214.0,
+      18.2
+     ],
+     "yaw": 0.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    },
+    "c": {
+     "pos": [
+      3836.6,
+      220.0,
+      -184.6
+     ],
+     "yaw": 0.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    },
+    "e": {
+     "pos": [
+      -5.0,
+      234.2,
+      125.0
+     ],
+     "yaw": 105.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    }
+   }
+  },
+  "1009": {
+   "zones": {
+    "a": {
+     "pos": [
+      -2076.6,
+      450.0,
+      33.7
+     ],
+     "yaw": 0.0,
+     "half": [
+      405.0,
+      75.0,
+      316.4
+     ]
+    },
+    "b": {
+     "pos": [
+      -66.4,
+      643.0,
+      59.0
+     ],
+     "yaw": -0.0,
+     "half": [
+      405.0,
+      50.0,
+      335.0
+     ]
+    },
+    "c": {
+     "pos": [
+      2422.2,
+      545.4,
+      38.4
+     ],
+     "yaw": -0.0,
+     "half": [
+      306.0,
+      150.0,
+      526.7
+     ]
+    },
+    "e": {
+     "pos": [
+      1793.4,
+      825.0,
+      33.7
+     ],
+     "yaw": 0.0,
+     "half": [
+      429.7,
+      40.0,
+      469.0
+     ]
+    }
+   },
+   "hud": {
+    "a": {
+     "pos": [
+      -2343.4,
+      650.0,
+      12.1
+     ],
+     "yaw": 0.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    },
+    "b": {
+     "pos": [
+      -90.8,
+      841.0,
+      46.1
+     ],
+     "yaw": 0.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    },
+    "c": {
+     "pos": [
+      2660.5,
+      729.4,
+      24.0
+     ],
+     "yaw": 0.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    },
+    "e": {
+     "pos": [
+      1950.0,
+      1025.0,
+      70.0
+     ],
+     "yaw": 0.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    }
+   }
+  },
+  "1015": {
+   "zones": {
+    "a": {
+     "pos": [
+      -3401.9,
+      60.0,
+      246.7
+     ],
+     "yaw": -0.0,
+     "half": [
+      580.0,
+      99.0,
+      762.5
+     ]
+    },
+    "b": {
+     "pos": [
+      311.0,
+      340.0,
+      -114.5
+     ],
+     "yaw": -0.0,
+     "half": [
+      600.0,
+      85.0,
+      600.0
+     ]
+    },
+    "c": {
+     "pos": [
+      2392.4,
+      333.7,
+      125.2
+     ],
+     "yaw": 0.0,
+     "half": [
+      500.0,
+      50.0,
+      500.0
+     ]
+    },
+    "e": {
+     "pos": [
+      398.6,
+      331.8,
+      -125.9
+     ],
+     "yaw": 0.0,
+     "half": [
+      300.0,
+      75.0,
+      300.0
+     ]
+    }
+   },
+   "hud": {
+    "a": {
+     "pos": [
+      -3415.6,
+      242.0,
+      230.9
+     ],
+     "yaw": 0.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    },
+    "b": {
+     "pos": [
+      310.8,
+      519.0,
+      -114.9
+     ],
+     "yaw": 0.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    },
+    "c": {
+     "pos": [
+      2371.0,
+      521.7,
+      135.3
+     ],
+     "yaw": 0.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    },
+    "e": {
+     "pos": [
+      398.6,
+      517.0,
+      -99.9
+     ],
+     "yaw": 0.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    }
+   }
+  },
+  "1025": {
+   "zones": {
+    "a": {
+     "pos": [
+      2892.2,
+      177.0,
+      2038.3
+     ],
+     "yaw": 0.0,
+     "half": [
+      500.0,
+      40.0,
+      500.0
+     ]
+    },
+    "b": {
+     "pos": [
+      520.4,
+      250.0,
+      316.5
+     ],
+     "yaw": -0.0,
+     "half": [
+      500.0,
+      137.5,
+      500.0
+     ]
+    },
+    "c": {
+     "pos": [
+      -2402.8,
+      193.0,
+      -566.9
+     ],
+     "yaw": -0.0,
+     "half": [
+      425.0,
+      137.5,
+      512.5
+     ]
+    },
+    "e": {
+     "pos": [
+      572.6,
+      271.0,
+      343.8
+     ],
+     "yaw": 0.0,
+     "half": [
+      1000.0,
+      100.0,
+      1002.5
+     ]
+    }
+   },
+   "hud": {
+    "a": {
+     "pos": [
+      2895.1,
+      376.0,
+      2047.2
+     ],
+     "yaw": 0.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    },
+    "b": {
+     "pos": [
+      534.8,
+      429.5,
+      346.5
+     ],
+     "yaw": -0.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    },
+    "c": {
+     "pos": [
+      -2413.4,
+      372.5,
+      -561.9
+     ],
+     "yaw": -0.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    },
+    "e": {
+     "pos": [
+      568.4,
+      437.6,
+      340.0
+     ],
+     "yaw": 0.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    }
+   }
+  },
+  "1016": {
+   "zones": {
+    "a": {
+     "pos": [
+      1150.1,
+      31.9,
+      -1875.3
+     ],
+     "yaw": 55.0,
+     "half": [
+      637.5,
+      75.0,
+      625.0
+     ]
+    },
+    "b": {
+     "pos": [
+      -601.2,
+      90.2,
+      -926.2
+     ],
+     "yaw": 0.0,
+     "half": [
+      515.0,
+      62.5,
+      562.5
+     ]
+    },
+    "c": {
+     "pos": [
+      -3420.7,
+      30.2,
+      629.1
+     ],
+     "yaw": 85.0,
+     "half": [
+      612.5,
+      50.0,
+      575.0
+     ]
+    },
+    "e": {
+     "pos": [
+      -1811.2,
+      30.0,
+      -1253.5
+     ],
+     "yaw": -15.0,
+     "half": [
+      500.0,
+      100.0,
+      500.0
+     ]
+    }
+   },
+   "hud": {
+    "a": {
+     "pos": [
+      1153.5,
+      226.0,
+      -1878.3
+     ],
+     "yaw": -55.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    },
+    "b": {
+     "pos": [
+      -598.4,
+      288.9,
+      -924.4
+     ],
+     "yaw": 0.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    },
+    "c": {
+     "pos": [
+      -3414.6,
+      215.4,
+      618.6
+     ],
+     "yaw": 0.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    },
+    "e": {
+     "pos": [
+      -1807.1,
+      192.0,
+      -1243.2
+     ],
+     "yaw": -20.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    }
+   }
+  },
+  "1008": {
+   "zones": {
+    "a": {
+     "pos": [
+      4149.4,
+      -136.6,
+      -60.9
+     ],
+     "yaw": 0.0,
+     "half": [
+      525.0,
+      50.0,
+      537.5
+     ]
+    },
+    "b": {
+     "pos": [
+      1977.2,
+      66.4,
+      -274.6
+     ],
+     "yaw": -0.0,
+     "half": [
+      299.0,
+      85.0,
+      450.0
+     ]
+    },
+    "c": {
+     "pos": [
+      -2638.7,
+      294.0,
+      -196.2
+     ],
+     "yaw": -0.0,
+     "half": [
+      537.5,
+      99.0,
+      700.0
+     ]
+    },
+    "e": {
+     "pos": [
+      1084.2,
+      360.6,
+      -184.7
+     ],
+     "yaw": 0.0,
+     "half": [
+      400.0,
+      75.0,
+      687.5
+     ]
+    }
+   },
+   "hud": {
+    "a": {
+     "pos": [
+      4147.3,
+      60.3,
+      -62.1
+     ],
+     "yaw": 0.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    },
+    "b": {
+     "pos": [
+      2033.1,
+      259.0,
+      -287.3
+     ],
+     "yaw": 0.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    },
+    "c": {
+     "pos": [
+      -2650.8,
+      480.2,
+      -191.3
+     ],
+     "yaw": 0.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    },
+    "e": {
+     "pos": [
+      1088.2,
+      541.8,
+      -186.7
+     ],
+     "yaw": 0.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    }
+   }
+  },
+  "1006": {
+   "zones": {
+    "a": {
+     "pos": [
+      -1958.4,
+      128.0,
+      1795.8
+     ],
+     "yaw": -0.0,
+     "half": [
+      450.0,
+      99.0,
+      450.0
+     ]
+    },
+    "b": {
+     "pos": [
+      -743.7,
+      332.8,
+      -359.2
+     ],
+     "yaw": 0.0,
+     "half": [
+      450.0,
+      67.5,
+      450.0
+     ]
+    },
+    "c": {
+     "pos": [
+      2514.3,
+      312.0,
+      -3143.6
+     ],
+     "yaw": 0.0,
+     "half": [
+      700.0,
+      50.0,
+      700.0
+     ]
+    },
+    "e": {
+     "pos": [
+      967.3,
+      301.4,
+      -396.2
+     ],
+     "yaw": 0.0,
+     "half": [
+      762.5,
+      75.0,
+      700.0
+     ]
+    }
+   },
+   "hud": {
+    "a": {
+     "pos": [
+      -1954.1,
+      319.0,
+      1787.0
+     ],
+     "yaw": -0.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    },
+    "b": {
+     "pos": [
+      -737.6,
+      528.8,
+      -368.3
+     ],
+     "yaw": 0.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    },
+    "c": {
+     "pos": [
+      2495.9,
+      512.0,
+      -3164.5
+     ],
+     "yaw": 0.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    },
+    "e": {
+     "pos": [
+      967.3,
+      525.6,
+      -351.2
+     ],
+     "yaw": 0.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    }
+   }
+  },
+  "1004": {
+   "zones": {
+    "a": {
+     "pos": [
+      3036.4,
+      740.1,
+      -1180.4
+     ],
+     "yaw": -29.0,
+     "half": [
+      400.0,
+      50.0,
+      400.0
+     ]
+    },
+    "b": {
+     "pos": [
+      1140.6,
+      414.3,
+      -352.5
+     ],
+     "yaw": -0.0,
+     "half": [
+      400.0,
+      85.0,
+      400.0
+     ]
+    },
+    "c": {
+     "pos": [
+      -1692.5,
+      434.9,
+      -67.1
+     ],
+     "yaw": -0.0,
+     "half": [
+      400.0,
+      99.0,
+      400.0
+     ]
+    },
+    "e": {
+     "pos": [
+      132.9,
+      443.7,
+      -340.7
+     ],
+     "yaw": 0.0,
+     "half": [
+      557.5,
+      75.0,
+      575.0
+     ]
+    }
+   },
+   "hud": {
+    "a": {
+     "pos": [
+      3065.1,
+      936.1,
+      -1181.4
+     ],
+     "yaw": -29.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    },
+    "b": {
+     "pos": [
+      1150.5,
+      615.3,
+      -373.9
+     ],
+     "yaw": 0.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    },
+    "c": {
+     "pos": [
+      -1710.2,
+      618.9,
+      -82.8
+     ],
+     "yaw": 0.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    },
+    "e": {
+     "pos": [
+      132.9,
+      642.9,
+      -295.7
+     ],
+     "yaw": 0.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    }
+   }
+  },
+  "1011": {
+   "zones": {
+    "a": {
+     "pos": [
+      -4389.0,
+      28.0,
+      722.1
+     ],
+     "yaw": 0.0,
+     "half": [
+      500.0,
+      40.0,
+      500.0
+     ]
+    },
+    "b": {
+     "pos": [
+      1311.9,
+      229.9,
+      -843.4
+     ],
+     "yaw": -20.0,
+     "half": [
+      500.0,
+      137.5,
+      500.0
+     ]
+    },
+    "c": {
+     "pos": [
+      2817.0,
+      -47.6,
+      -700.1
+     ],
+     "yaw": -10.0,
+     "half": [
+      425.0,
+      137.5,
+      512.5
+     ]
+    },
+    "e": {
+     "pos": [
+      -719.1,
+      458.5,
+      -85.7
+     ],
+     "yaw": 0.0,
+     "half": [
+      1000.0,
+      100.0,
+      1002.5
+     ]
+    }
+   },
+   "hud": {
+    "a": {
+     "pos": [
+      -4386.1,
+      227.0,
+      731.0
+     ],
+     "yaw": 0.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    },
+    "b": {
+     "pos": [
+      1331.4,
+      409.4,
+      -816.3
+     ],
+     "yaw": -10.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    },
+    "c": {
+     "pos": [
+      2807.4,
+      131.9,
+      -693.3
+     ],
+     "yaw": -10.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    },
+    "e": {
+     "pos": [
+      -723.3,
+      625.2,
+      -89.6
+     ],
+     "yaw": 0.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    }
+   }
+  },
+  "1005": {
+   "zones": {
+    "a": {
+     "pos": [
+      -2010.2,
+      144.6,
+      605.8
+     ],
+     "yaw": -0.0,
+     "half": [
+      282.5,
+      99.0,
+      505.0
+     ]
+    },
+    "b": {
+     "pos": [
+      410.1,
+      243.2,
+      597.4
+     ],
+     "yaw": 0.0,
+     "half": [
+      739.0,
+      40.0,
+      557.5
+     ]
+    },
+    "c": {
+     "pos": [
+      2189.1,
+      72.2,
+      390.7
+     ],
+     "yaw": 90.0,
+     "half": [
+      400.0,
+      75.0,
+      400.0
+     ]
+    },
+    "e": {
+     "pos": [
+      -576.5,
+      441.0,
+      601.3
+     ],
+     "yaw": 0.0,
+     "half": [
+      300.0,
+      77.5,
+      300.0
+     ]
+    }
+   },
+   "hud": {
+    "a": {
+     "pos": [
+      -2002.3,
+      339.6,
+      596.5
+     ],
+     "yaw": 0.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    },
+    "b": {
+     "pos": [
+      410.2,
+      438.2,
+      595.3
+     ],
+     "yaw": 0.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    },
+    "c": {
+     "pos": [
+      2187.4,
+      262.2,
+      402.0
+     ],
+     "yaw": 0.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    },
+    "e": {
+     "pos": [
+      -579.3,
+      638.0,
+      603.4
+     ],
+     "yaw": 0.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    }
+   }
+  },
+  "1024": {
+   "zones": {
+    "a": {
+     "pos": [
+      -2634.3,
+      527.0,
+      147.0
+     ],
+     "yaw": 0.0,
+     "half": [
+      500.0,
+      50.0,
+      500.0
+     ]
+    },
+    "b": {
+     "pos": [
+      -83.9,
+      680.4,
+      72.1
+     ],
+     "yaw": -0.0,
+     "half": [
+      600.0,
+      85.0,
+      600.0
+     ]
+    },
+    "c": {
+     "pos": [
+      4201.7,
+      405.0,
+      69.0
+     ],
+     "yaw": -0.0,
+     "half": [
+      580.0,
+      99.0,
+      762.5
+     ]
+    },
+    "e": {
+     "pos": [
+      2106.0,
+      553.0,
+      79.5
+     ],
+     "yaw": 0.0,
+     "half": [
+      300.0,
+      75.0,
+      300.0
+     ]
+    }
+   },
+   "hud": {
+    "a": {
+     "pos": [
+      -2635.7,
+      715.0,
+      157.1
+     ],
+     "yaw": 0.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    },
+    "b": {
+     "pos": [
+      -84.0,
+      859.4,
+      71.7
+     ],
+     "yaw": 0.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    },
+    "c": {
+     "pos": [
+      4188.1,
+      587.0,
+      53.3
+     ],
+     "yaw": 0.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    },
+    "e": {
+     "pos": [
+      2106.0,
+      738.2,
+      85.5
+     ],
+     "yaw": 0.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    }
+   }
+  },
+  "1001": {
+   "zones": {
+    "a": {
+     "pos": [
+      3079.0,
+      18.0,
+      -250.0
+     ],
+     "yaw": -0.0,
+     "half": [
+      580.0,
+      99.0,
+      762.5
+     ]
+    },
+    "b": {
+     "pos": [
+      -609.9,
+      -30.8,
+      -404.2
+     ],
+     "yaw": -0.0,
+     "half": [
+      600.0,
+      85.0,
+      600.0
+     ]
+    },
+    "c": {
+     "pos": [
+      -4037.1,
+      -343.3,
+      -407.3
+     ],
+     "yaw": 0.0,
+     "half": [
+      500.0,
+      50.0,
+      500.0
+     ]
+    },
+    "e": {
+     "pos": [
+      -610.6,
+      -23.7,
+      -459.6
+     ],
+     "yaw": 0.0,
+     "half": [
+      300.0,
+      75.0,
+      300.0
+     ]
+    }
+   },
+   "hud": {
+    "a": {
+     "pos": [
+      3065.3,
+      200.0,
+      -265.7
+     ],
+     "yaw": 0.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    },
+    "b": {
+     "pos": [
+      -610.1,
+      148.2,
+      -404.6
+     ],
+     "yaw": 0.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    },
+    "c": {
+     "pos": [
+      -4058.4,
+      -155.3,
+      -397.2
+     ],
+     "yaw": 0.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    },
+    "e": {
+     "pos": [
+      -610.6,
+      161.5,
+      -433.7
+     ],
+     "yaw": 0.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    }
+   }
+  },
+  "1014": {
+   "zones": {
+    "a": {
+     "pos": [
+      -3377.6,
+      602.8,
+      331.5
+     ],
+     "yaw": 0.0,
+     "half": [
+      600.0,
+      40.0,
+      645.0
+     ]
+    },
+    "b": {
+     "pos": [
+      -115.0,
+      1046.5,
+      -132.5
+     ],
+     "yaw": -0.0,
+     "half": [
+      450.0,
+      50.0,
+      450.0
+     ]
+    },
+    "c": {
+     "pos": [
+      2162.2,
+      329.5,
+      -391.3
+     ],
+     "yaw": -0.0,
+     "half": [
+      450.0,
+      70.0,
+      450.0
+     ]
+    },
+    "e": {
+     "pos": [
+      -1961.3,
+      620.3,
+      -55.2
+     ],
+     "yaw": 0.0,
+     "half": [
+      300.0,
+      75.0,
+      300.0
+     ]
+    }
+   },
+   "hud": {
+    "a": {
+     "pos": [
+      -3327.0,
+      818.5,
+      321.8
+     ],
+     "yaw": 0.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    },
+    "b": {
+     "pos": [
+      -123.5,
+      1226.5,
+      -121.4
+     ],
+     "yaw": -0.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    },
+    "c": {
+     "pos": [
+      2161.0,
+      536.5,
+      -394.7
+     ],
+     "yaw": 0.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    },
+    "e": {
+     "pos": [
+      -1961.3,
+      841.5,
+      -58.2
+     ],
+     "yaw": 0.0,
+     "half": [
+      50.0,
+      50.0,
+      50.0
+     ]
+    }
+   }
+  }
+ }
+}

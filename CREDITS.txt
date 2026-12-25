@@ -1,0 +1,41 @@
+IRONSIGHT ORIGINAL: CREDITS
+===========================
+
+Made by Claude, paid for by Hawtgrillz.
+
+Thank you to
+
+- Wiple Games, who made Ironsight. The measurements of the maps, the item
+  lists, prices, texts and mode rules this server reads were taken from the
+  game's files. The download holds changed copies of six of the game's tables,
+  its English texts and eight of its screens. The server also holds map shapes
+  and a few recorded server messages: match_template.bin comes from one recorded
+  official match, with the players' names replaced. All of that is Wiple Games'
+  work and not under the AGPL.
+- The players who shared their recordings of official matches. They show how
+  the original servers answered.
+- Everyone who tested, reported what was wrong and sent fixes.
+
+LICENCE
+-------
+This project's own code is free software under the GNU Affero General Public
+License, version 3 (AGPL-3.0). The full text is in the licence file that comes
+with this download. In short: you may run it, change it and share it for free.
+If you share a changed version, or let other people play on a changed server,
+you give them your changes under the same licence. There is no warranty.
+
+The server's code is in the "server" folder, as readable Python files.
+
+Other people's programs that come along keep their own licences: Python (with
+OpenSSL, libffi, bzip2, SQLite and Microsoft's runtime), cryptography 48.0.1
+(Apache-2.0 or BSD-3-Clause), cffi 2.1.0 (MIT-0) and pycparser 3.0
+(BSD-3-Clause). Their licence texts are in the folder "runtime".
+
+This is a fan project. It is not made by, connected with or approved by Wiple
+Games. Ironsight, its name, its art and its game data belong to their owners.
+You need your own copy of the game. It runs here without EasyAntiCheat, the
+anti-cheat program of the official servers.
+
+To reach us, open an issue on the Issues page of this project's repository. If
+Ironsight is yours, you are very welcome there too: tell us what you would
+like changed, and we'll talk.

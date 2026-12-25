@@ -1,0 +1,88 @@
+name: Friend can't join
+description: Your server runs, but somebody can't reach it, can't sign in or can't get into your match
+title: "Friend can't join: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Everybody can read this page.** Never post passwords, internet addresses (IP addresses), your `data` folder or `events.jsonl`.
+        In a screenshot, cover the addresses first: the black window shows yours.
+        Found a security problem? Don't write it here, see SECURITY.md.
+  - type: markdown
+    attributes:
+      value: |
+        HOSTING.md in this repository ("Hosting guide.html" in the ZIP) has all the steps, and shows how to check a port.
+  - type: dropdown
+    id: windows
+    attributes:
+      label: Windows version
+      description: "Windows key + R, type winver, press Enter."
+      options:
+        - Windows 11
+        - Windows 10
+        - Something else (say what below)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version of Ironsight Original
+      description: The number in IRONSIGHT-LAUNCHER-VERSION.txt, in the extracted folder.
+      placeholder: "2026.12.25.9"
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where is your friend?
+      options:
+        - In the same house
+        - In another house, through port forwarding
+        - In another house, through a VPN such as Tailscale
+    validations:
+      required: true
+  - type: dropdown
+    id: far
+    attributes:
+      label: How far does your friend get?
+      options:
+        - Install Ironsight doesn't finish
+        - The launcher says Offline
+        - The launcher says Not reachable
+        - Creating the account or signing in fails
+        - The lobby works, but we don't get into the same match
+        - In the match, but can't move or hit anything
+    validations:
+      required: true
+  - type: textarea
+    id: message
+    attributes:
+      label: What does your friend's window say, and what does yours say?
+      description: Leave the addresses out.
+      render: text
+    validations:
+      required: true
+  - type: checkboxes
+    id: tried
+    attributes:
+      label: Router and port steps you tried
+      options:
+        - label: The black window was open on the server's PC
+        - label: python.exe is allowed in Windows' firewall, on Private networks
+        - label: "Forwarded TCP 31443, 31444 and 31446"
+        - label: "Forwarded UDP 31445 (UDP, not TCP)"
+        - label: The router's own internet address is the same as the one the web shows
+        - label: My friend has the newest Ironsight-for-friends.zip
+  - type: textarea
+    id: ports
+    attributes:
+      label: What did the port check say?
+      description: On your friend's PC, "Test-NetConnection" with your address and each of the three TCP ports. Write only True or False.
+      placeholder: "31443 True, 31444 True, 31446 False. Router: name and model"
+  - type: checkboxes
+    id: private
+    attributes:
+      label: Before you send it
+      options:
+        - label: There are no passwords and no internet addresses in my text and my pictures.
+          required: true

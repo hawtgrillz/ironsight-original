@@ -1,0 +1,37 @@
+{
+  "schema_version": 4,
+  "default_profile": "Public",
+  "profiles": {
+    "Public": {
+      "enabled": true,
+      "auth_host": "127.0.0.1",
+      "auth_port": 31446,
+      "auth_certificate_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "transport_security": "tls-aead-v2",
+      "default_region": "nae",
+      "information": {
+        "host": "127.0.0.1",
+        "primary_tcp_port": 31443,
+        "channel_tcp_port": 31444,
+        "tcp_certificate_sha256": [
+          "0000000000000000000000000000000000000000000000000000000000000000"
+        ],
+        "tls_server_name": "game.sightline.internal"
+      },
+      "regions": {
+        "nae": {
+          "enabled": true,
+          "display_name": "Your server",
+          "host": "127.0.0.1",
+          "primary_tcp_port": 31443,
+          "channel_tcp_port": 31444,
+          "gameplay_udp_port": 31445,
+          "tcp_certificate_sha256": [
+            "0000000000000000000000000000000000000000000000000000000000000000"
+          ],
+          "tls_server_name": "game.sightline.internal"
+        }
+      }
+    }
+  }
+}

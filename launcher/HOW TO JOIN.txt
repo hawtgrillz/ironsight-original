@@ -1,0 +1,42 @@
+HOW TO JOIN A FRIEND'S SERVER
+=============================
+
+YOU
+  1. You need your own copy of the game's files on your PC: from Steam, if
+     Ironsight is in your library, or a folder you still have.
+  2. Get the ZIP from the friend who hosts. ONLY FROM SOMEONE YOU TRUST: the
+     program in it gets an administrator's rights on your PC. The ZIP is made
+     for that server and won't connect to any other.
+  3. Right-click it, choose "Extract All", and double-click
+     "Install Ironsight.cmd" in the new folder. README PLAYER.txt says what
+     that does.
+  4. Start "Ironsight Original" on your desktop. The first time, choose CREATE
+     ACCOUNT: an account name, a password of at least 8 letters, and the name
+     the others see in the game (4 to 16 letters from A to Z, digits or . _ -).
+     After that, SIGN IN.
+  5. Press PLAY. Your friend's PC must be on, with the server running.
+
+  Use a password you use nowhere else. The server is run by your friend, not by
+  a company.
+
+THE FRIEND WHO HOSTS
+  Start "Host a server.cmd" every time, and leave its window open while you
+  play. The desktop icon starts a server for you alone: nobody can join it.
+  Give your friends the ZIP it makes, and only people you know: it has your
+  address in it.
+
+IF IT DOESN'T WORK
+  "The server did not answer"      Is the host's server running? Can the
+                                   host's PC be reached from outside?
+  "Close the existing game first"  Ironsight still runs. End it in the Task
+                                   Manager.
+  A port "is already in use"       Another program is in the way. The message
+                                   names it: close it and try again.
+  Windows or an antivirus          README PLAYER.txt says why, and what to do.
+  program warns or stops it
+
+THE WAY BACK
+  "Remove Ironsight.cmd" gives the game its own files back. It is in every
+  package, also in the one from your friend. README PLAYER.txt says more.
+
+THE GAME RUNS WITHOUT EASYANTICHEAT HERE. Play with people you trust.
