@@ -23,6 +23,7 @@
  "bot_gangway_times": true,
  "bot_grenades": true,
  "bot_hit_point": true,
+ "bot_hold_spawn_cm": 2500,
  "bot_hold_spots": true,
  "bot_knife_last_leg": true,
  "bot_lift_ride": true,
@@ -195,6 +196,7 @@
  ],
  "live_items": true,
  "load_wait": true,
+ "load_wait_players": true,
  "loading_list": true,
  "loot_mag_items": [
   7014,

@@ -423,6 +423,17 @@ def data() -> dict:
                                for x in (wl.get("rewards") or {}) if str(x).isdigit()}
         doc["_earned_attachments"] = {int(i) for i in (doc.get("attachments") or {}).get("earned", [])}
         cust = doc.get("custom") or {}
+        # (Dec 26) "earn" was made on Oct 27, from the challenges of that day. The Mode tab's ("operation": Team MVP,
+        # Team Deathmatch God ...), added on Nov 4, had no row: 28 emblems and titles were paid into Storage, and
+        # unearned_custom took them out of the inventory again. Every challenge that pays one counts now, so one
+        # added later can't be forgotten either.
+        earn = cust.setdefault("earn", {})
+        given = {str(i) for i in cust.get("starter", [])}
+        for c in doc.get("challenges", []):
+            for g in c.get("reward") or []:
+                item = str((doc.get("goods", {}).get(str(g)) or {}).get("item"))
+                if item in given and c["index"] not in earn.setdefault(item, []):
+                    earn[item].append(c["index"])
         doc["_custom_starter"] = {int(i) for i in cust.get("starter", [])}
         doc["_custom_earn"] = {int(i): {int(c) for c in cs} for i, cs in (cust.get("earn") or {}).items()}
         doc["_custom_hidden"] = {int(i) for i in cust.get("hidden", [])}
@@ -469,6 +480,8 @@ def _setting(key: str, value):
             if value == "all":
                 return value
             return [int(a) for a in value] if isinstance(value, list) else d
+        if key == "unlock_all_accounts" and value == "all":
+            return value
         if key == "sell_box_packs" and isinstance(value, list):
             return [int(g) for g in value]
         if isinstance(d, dict):
@@ -1100,8 +1113,16 @@ def all_diamonds_done(st: dict) -> bool:
     return bool(classes) and all(class_gold_done(st, int(c)) for c in classes)
 
 
+def unlock_everyone() -> bool:
+    """"unlock_all_accounts": "all": everybody on this server owns everything (Dec 27, asked for by people who run their own
+    servers). Never what the game hides or never finished: login_flow.locked_for."""
+    return settings().get("unlock_all_accounts") == "all"
+
+
 def everything_unlocked(st) -> bool:
     """A test account that owns everything (settings "unlock_all_accounts")."""
+    if unlock_everyone():
+        return isinstance(st, dict)
     try:
         aid = st.get("aid") if isinstance(st, dict) else None
         return aid is not None and int(aid) in set(settings().get("unlock_all_accounts") or [])
@@ -1344,8 +1365,14 @@ def shown_weapon(gun: int, exp: int) -> tuple[int, int]:
     (item_level_info.xml), so the game locks none; the Nebula skin wants
     level 100 (item_list unlock_type 7), so the game still shows it locked
     until the gun really gets there. Shown the top level, the game offered
-    Nebula skins the server then refused to equip."""
+    Nebula skins the server then refused to equip. With everybody unlocked
+    ("unlock_all_accounts": "all") the top level itself: every part and skin is theirs,
+    and the game would hold them back at a gun's real level ("Weapon Level 23 required")."""
     s = settings()
+    if unlock_everyone():
+        targets = (data().get("weapon_levels", {}).get(str(gun)) or {}).get("targets") or []
+        start = targets[-2] if len(targets) >= 2 and targets[-2] > 0 else 0
+        return max(int(exp), start), max(100, len(targets))
     if s.get("all_guns") and s.get("show_max_weapon_level"):
         targets = (data().get("weapon_levels", {}).get(str(gun)) or {}).get("targets") or []
         if not targets:
@@ -2559,7 +2586,12 @@ def gift_offer(goods: int, ticket_price: int | None = None) -> dict:
             why = skin_sale_rule(int(row[0]))
             if why:
                 return {"reason": why}
-            return {"price": int(row[1]), "purse": purse, "item": int(row[0])}
+            # what the store charges for it (_buy_shop_item), not the table's own number: with "uniform_skin_prices" a
+            # skin sold for 5,000 GP cost 40,000 as a gift, and some cost less than in the store (Dec 26)
+            price = _price_for(goods, purse, _skin_price(goods, purse, int(row[1])))
+            if price is None or int(row[0]) in retired_items():
+                return {"reason": "not for sale"}
+            return {"price": int(price), "purse": purse, "item": int(row[0])}
     return {"reason": "not for sale"}
 
 

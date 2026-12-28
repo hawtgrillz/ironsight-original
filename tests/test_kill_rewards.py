@@ -66,6 +66,16 @@ class KillRewards(unittest.TestCase):
         self.assertEqual(self.ae_kind(msgs), 0x0D)
         self.assertEqual(self.rewards, [(A, 0x0D, 150)])
 
+    def test_the_chain_count_and_its_end_at_death(self):
+        """The last byte of KillPlayer, as in the official recordings: the chain's count, back to 1 after the killer's own
+        death however soon the next kill comes (8 of 8), 0 for a self-kill."""
+        combo = lambda msgs: [m for m in msgs if m[:1] == b"\xae"][0][-1]          # noqa: E731
+        self.assertEqual([combo(bots.kill_msgs(v, A, 1)) for v in (B, C, B)], [1, 2, 3])
+        self.assertEqual(combo(bots.kill_msgs(A, B, 1)), 1)
+        self.assertEqual(combo(bots.kill_msgs(C, A, 1)), 1)          # A died since: a new chain
+        self.assertEqual(combo(bots.kill_msgs(A, A, 220)), 0)
+        self.assertEqual(combo(bots.kill_msgs(B, A, 1)), 1)          # and after a self-kill
+
     def test_no_headshot_bit_on_a_revenge(self):
         bots._STATS[bots._stat_key(C)] = {"kills": 5, "deaths": 0, "score": 500}   # C tops B's side
         bots.kill_msgs(A, B, 1)                     # B kills A ...

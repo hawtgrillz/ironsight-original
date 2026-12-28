@@ -51,6 +51,7 @@ _KEPT = matchstate.__dict__.setdefault("WEAPONREC_STATE", {"lock": threading.RLo
 _lock = _KEPT["lock"]
 _match: dict = _KEPT["match"]     # account -> {gun: row}
 _hold: dict = _KEPT["hold"]       # account -> (gun, monotonic since)
+_landed: set = _KEPT.setdefault("landed", set())  # (account, gun) whose next shot has its hit already (hit, shot)
 _drones: dict = _KEPT.setdefault("drones", {})   # account -> {drone: {"calls", "kills", "score"}}
 
 
@@ -84,6 +85,7 @@ def shot(aid: int, gun: int, now: float | None = None, aimed: bool = False) -> N
     with _lock:
         row = _row(aid, gun)
         row["shots"] += 1
+        _landed.discard((int(aid), int(gun)))
         if aimed:
             row["aimed_shots"] += 1
         if int(aid) not in _hold:
@@ -91,13 +93,16 @@ def shot(aid: int, gun: int, now: float | None = None, aimed: bool = False) -> N
 
 
 def hit(aid: int, gun: int, part: int, dist: float = 0.0, aimed: bool = False) -> None:
-    """One hit; at most one per shot counted (a shotgun's pellets hit as one),
-    and an aimed one at most one per aimed shot."""
+    """One hit; at most one per shot counted: a shotgun's pellets, or a bullet through two enemies, hit as one.
+    (Dec 26, a tester) The game sends a shot's hits before the shot itself (6,603 of 6,607
+    in the official recordings), and only the match's total was held to the shots: a shotgun's other pellets filled up
+    the misses before them (a recorded match: 23 of 61 shots hit, counted as 60), and the hit of a gun that hadn't
+    missed yet was lost."""
     with _lock:
         row = _row(aid, gun)
-        if sum(row["hits"]) >= row["shots"]:
+        if (int(aid), int(gun)) in _landed:
             return
-        aimed = aimed and sum(row["aimed_hits"]) < row["aimed_shots"]
+        _landed.add((int(aid), int(gun)))
         if 0 <= part < PARTS:
             row["hits"][part] += 1
             if aimed:
@@ -136,9 +141,13 @@ def take(aid: int, now: float | None = None) -> dict:
     with _lock:
         _flush(aid, time.monotonic() if now is None else now)
         guns = _match.pop(int(aid), {})
+        _forget_landed(aid)
     out = {}
     for gun, row in guns.items():
         r = dict(row, hits=list(row["hits"]), aimed_hits=list(row["aimed_hits"]), seconds=int(round(row["seconds"])))
+        # the match can end between a hit and its shot: a shot that hit was fired
+        r["aimed_shots"] = max(r["aimed_shots"], sum(r["aimed_hits"]))
+        r["shots"] = max(r["shots"], sum(r["hits"]), r["aimed_shots"])
         if not (r["aimed_shots"] or any(r["aimed_hits"])):
             for k in AIMED_FIELDS:
                 r.pop(k, None)           # nothing aimed (aim_records off): the rows go out as before
@@ -147,8 +156,14 @@ def take(aid: int, now: float | None = None) -> dict:
     return out
 
 
+def _forget_landed(aid: int) -> None:
+    for k in [k for k in _landed if k[0] == int(aid)]:
+        _landed.discard(k)
+
+
 def drop(aid: int) -> None:
     with _lock:
+        _forget_landed(aid)
         _match.pop(int(aid), None)
         _hold.pop(int(aid), None)
         _drones.pop(int(aid), None)

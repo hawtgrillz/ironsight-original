@@ -34,6 +34,7 @@ Message layouts used here (scene handlers in ironsight.exe):
 
 from __future__ import annotations
 
+import bisect
 import json
 import math
 import os
@@ -469,6 +470,28 @@ def _nearest(pos) -> int | None:
 # grid; "walk_clear_start": false = as before.
 WALK_CHECK_HEIGHTS = (60.0, 120.0)
 START_CANDIDATES = 6
+# Up onto the floor above in one step (Dec 27, a server's log, 35 "bot_jump" in 146 matches: 13 of them 3.1 to 4.8 m
+# straight up; seen again in simulated matches). Three ways, one match setting, "bot_no_up_jumps" (default off = as before):
+#  - a route began at the nearest point even when that one is on the floor above (Rust, on a crate under the stack): now at
+#    the nearest one no more than START_RISE higher, unless a ladder or a lift goes up there;
+#  - on the way down, under a floor (Station's stairs), the floor looked for from the leg's start was the one overhead
+#    (_advance);
+#  - a bot riding a lift stands still, so it was let down to the shaft's floor and put back in the car every tick (_settle).
+START_RISE = 150.0           # cm
+
+
+def _start_level(pos, here: int, nodes) -> int:
+    """The point to start at instead of here, a point on the floor above; here when there is none."""
+    n = nodes[here]
+    if (n[1] - pos[1] <= START_RISE or _elevator_for(here) is not None
+            or (math.hypot(n[0] - pos[0], n[2] - pos[2]) <= LADDER_XZ
+                and _ladder_col(pos[0], pos[2], n[0], n[2], pos[1], n[1]) is not None)):
+        return here
+    import heapq
+    near = heapq.nsmallest(START_CANDIDATES, (i for i, p in enumerate(nodes) if p[1] - pos[1] <= START_RISE),
+                           key=lambda i: (nodes[i][0] - pos[0]) ** 2 + (nodes[i][2] - pos[2]) ** 2
+                           + 4 * (nodes[i][1] - pos[1]) ** 2)
+    return next((i for i in near if _walk_clear(pos, nodes[i])), near[0] if near else here)
 
 
 def _walk_clear(a, b) -> bool:
@@ -492,6 +515,10 @@ def _start_node(pos) -> int | None:
             or _STATE.get("sight3d") is None):
         return here
     nodes = _NAV.get("nodes") or []
+    if _STATE.get("no_up_jumps"):
+        level = _start_level(pos, here, nodes)
+        if level != here:
+            return level
     if _walk_clear(pos, nodes[here]):
         return here
     import heapq
@@ -1292,20 +1319,56 @@ SPRINT_LONG_CHANCE = 0.1
 SPRINT_REST_SECONDS = (1.0, 3.5)
 
 
-def _stamina(bot: dict, now: float, want: bool, random) -> bool:
+def _stamina(bot: dict, now: float, want: bool, random, bouts=None, rest=SPRINT_REST_SECONDS) -> bool:
     """Whether the bot sprints this step: in bouts, with a rest after each."""
     until = bot.get("sprint_until")
     if until is not None:
         if want and now < until:
             return True
         bot["sprint_until"] = None
-        bot["sprint_ready"] = now + random.uniform(*SPRINT_REST_SECONDS)
+        bot["sprint_ready"] = now + random.uniform(*rest)
         return False
     if not want or now < bot.get("sprint_ready", 0.0):
         return False
-    bout = SPRINT_LONG_BOUT if random.random() < SPRINT_LONG_CHANCE else SPRINT_BOUT_SECONDS
+    bout = bouts or (SPRINT_LONG_BOUT if random.random() < SPRINT_LONG_CHANCE else SPRINT_BOUT_SECONDS)
     bot["sprint_until"] = now + random.uniform(*bout)
     return True
+
+
+# A bot with nothing but a knife (Melee, a cyborg, a melee-only room) moved like one with a rifle: 460 and 716 cm/s, and
+# never a sprint while it had an enemy in sight or for CALM_SECONDS after (Dec 27, two players, Cyborg and Melee on Mart:
+# "Bots don't run"). The game's own numbers (character_info): 520 running and 780 sprinting, times the weapon's
+# movespeedrate, which is 0.92 for the rifles (478 / 718) and 1 for the knives; the first cyborg 442 and 663. A soldier's
+# sprint costs 15 of 100 stamina a second and comes back at 30 a second, a cyborg's costs nothing. The players of those two
+# matches sprinted at 780 to 819 cm/s, also at their enemies. With match setting "bot_knife_pace" (off unless set) such a
+# bot has these speeds and sprints at its enemy until it is KNIFE_SPRINT_NEAR away, a cyborg without a rest.
+KNIFE_PACE = (520.0, 780.0)                                # cm/s: running, sprinting
+CYBORG_PACE = {197: KNIFE_PACE, 199: (442.0, 663.0)}       # by the cyborg's own weapon (cyborg.MELEE)
+KNIFE_SPRINT_NEAR = 300.0                                  # cm from the enemy: the last bit without sprinting
+KNIFE_SPRINT_PATH = 600.0                                  # cm: a way at least this long is sprinted with no enemy in sight
+KNIFE_SPRINT_BOUT = (4.0, 6.7)                             # s of a soldier's sprint: 100 / 15 at most
+KNIFE_SPRINT_REST = (1.0, 3.3)                             # s until the next one: 100 / 30 from empty to full
+
+
+def _knife_pace(bot: dict):
+    """(running, sprinting, tireless) of a bot that has only its knife, or None: moves as always."""
+    if not _STATE.get("knife_pace") or bot.get("npc"):
+        return None
+    if bot.get("melee_only"):
+        own = CYBORG_PACE.get(bot.get("gun"))
+        return (*(own or KNIFE_PACE), own is not None)
+    return (*KNIFE_PACE, False) if _melee_only() or room_melee_only(bot) else None
+
+
+def _knife_sprints(bot: dict, now: float, tireless: bool, random) -> bool:
+    seen = bot.get("last_seen")
+    if bot.get("target") is not None and seen is not None:
+        want = math.dist(bot["pos"], seen[0]) > KNIFE_SPRINT_NEAR
+    else:
+        want = _path_length(bot) > KNIFE_SPRINT_PATH
+    if tireless:
+        return want
+    return _stamina(bot, now, want, random, KNIFE_SPRINT_BOUT, KNIFE_SPRINT_REST)
 
 
 # Moving while fighting (Nov 5). Bots always ran at 460 cm/s with the forward run code,
@@ -1344,19 +1407,19 @@ def move_code(move_yaw: int, face_yaw: int) -> int:
     return 0x0B
 
 
-def _fight_gait(bot: dict, node, now: float) -> float:
+def _fight_gait(bot: dict, node, now: float, run: float = BOT_RUN_SPEED) -> float:
     """Speed of a bot's next step (not sprinting), and its move code in
     bot["move_code"]: facing its target while it fights, the way it goes
     against the way it aims decides both."""
     face = bot.get("aim_yaw")
     if bot.get("target") is None or face is None:
-        bot["move_code"], bot["move_speed"] = RUN_FLAGS >> 8, BOT_RUN_SPEED
-        return BOT_RUN_SPEED
+        bot["move_code"], bot["move_speed"] = RUN_FLAGS >> 8, run
+        return run
     code = move_code(_yaw_to(bot["pos"], node), face)
     aiming = aim_state(bot, now) != STATE_BYTE
     ahead = code in FORWARD_CODES
     side = float(_STATE.get("side_speed", BOT_FIGHT_SIDE_SPEED))
-    speed = (BOT_AIM_SPEED if ahead else min(BOT_AIM_SIDE_SPEED, side)) if aiming else (BOT_RUN_SPEED if ahead else side)
+    speed = (BOT_AIM_SPEED if ahead else min(BOT_AIM_SIDE_SPEED, side)) if aiming else (run if ahead else side)
     bot["move_code"], bot["move_speed"] = code, speed
     return speed
 
@@ -1850,16 +1913,29 @@ def _advance(bot: dict, now: float) -> None:
             bot["moving"] = False
             _unstrand(bot, here, nodes)
             return
+        # (Dec 27, the logs: Island's lift, 7 m up in one step) a way that begins with the ride: the lift's business first, as
+        # on every other tick, or this one walks that leg, straight up the shaft
+        if (_STATE.get("no_up_jumps") and _STATE.get("bot_elevators", True) and _STATE.get("elevators")
+                and _elevator_step(bot, nodes, now)):
+            return
+        if not bot["path"]:
+            return
     calm = now - bot.get("seen_t", -1e9) > CALM_SECONDS
-    sprint = _stamina(bot, now, calm and _path_length(bot) > SPRINT_MIN_PATH, random)
+    pace = _knife_pace(bot)
+    if pace is not None:
+        run, fast = pace[:2]
+        sprint = _knife_sprints(bot, now, pace[2], random)
+    else:
+        run, fast = BOT_RUN_SPEED, BOT_SPRINT_SPEED
+        sprint = _stamina(bot, now, calm and _path_length(bot) > SPRINT_MIN_PATH, random)
     if bot.get("no_sprint"):
         # a Takeover Metal Reaper (Nov 19): login_flow sets it with "takeover_reaper_walk"
         sprint = False
     bot["gait"] = "sprint" if sprint else "run"
-    speed = BOT_SPRINT_SPEED if sprint else BOT_RUN_SPEED
+    speed = fast if sprint else run
     bot["move_code"], bot["move_speed"] = (SPRINT_FLAGS >> 8, speed) if sprint else (RUN_FLAGS >> 8, speed)
     if not sprint and bot["path"] and _STATE.get("strafe_gaits", True):
-        speed = _fight_gait(bot, nodes[bot["path"][0]], now)
+        speed = _fight_gait(bot, nodes[bot["path"][0]], now, run)
     slow = bot.get("slow")
     if slow is not None:
         if now < slow[1]:
@@ -1989,10 +2065,13 @@ def _advance(bot: dict, now: float) -> None:
         else:
             x += dx / dist * step
             z += dz / dist * step
+            y_from = y
             y += dy * (step / dist)
             bot["yaw"] = int(math.atan2(-dx, dz) / (2 * math.pi) * 65536) & 0xFFFF
             y_line = y
             y = _grounded(x, y, z, seg_y, ty)
+            if _STATE.get("no_up_jumps") and ty < y_from and y - y_from > LEDGE:
+                y = _grounded(x, y_line, z, y_from, ty)      # going down: that was the floor overhead
             if (_STATE.get("step_jumps", True) and abs(ty - seg_y) >= STEP_JUMP_RISE
                     and abs(y - y_line) > STEP_JUMP_OFF_LINE):
                 # up onto a box or a ledge, or down off one (the floor under
@@ -2319,6 +2398,50 @@ LOOKOUT_RADIUS = 3000.0       # cm
 LOOKOUT_HOLD = (8.0, 15.0)    # s
 
 
+def _find_lookouts(nodes: list, heat: dict) -> list:
+    """The indexes of the lookouts among these path points. (Dec 27, a server's log) The first bot to look for
+    one had every point's distances to all the others worked out with the bots' lock held: 1.3 million on Dam, 0.5 to
+    1.2 s there, all in one packet; everyone stood still and then the bots moved 3.5 m at once. A point is a lookout
+    when more than half of the points around it stand LOOKOUT_RISE below it, so a point with nothing that low in its
+    part of the map is out without a single distance, and the low ones are counted first. Same answer
+    (test_bot_lookouts_quick)."""
+    if not heat or len(nodes) < 20:
+        return []
+    hs = [heat.get(nav_cell(n), 0) for n in nodes]
+    floor = max(sorted(hs)[len(hs) // 2], 1)
+    cell, hypot = LOOKOUT_RADIUS, math.hypot
+    grid: dict = {}
+    for n in nodes:
+        grid.setdefault((int(n[0] // cell), int(n[2] // cell)), []).append((n[1] + LOOKOUT_RISE, n[0], n[2]))
+    for pts in grid.values():
+        pts.sort()
+    out = []
+    for i, n in enumerate(nodes):
+        if hs[i] < floor:
+            continue
+        x, y, z = n[0], n[1], n[2]
+        gx, gz = int(x // cell), int(z // cell)
+        parts = []
+        for dx in (-1, 0, 1):
+            for dz in (-1, 0, 1):
+                pts = grid.get((gx + dx, gz + dz))
+                if pts:
+                    parts.append((pts, bisect.bisect_right(pts, (y, math.inf))))
+        if not any(k for _pts, k in parts):
+            continue
+        low = sum(1 for pts, k in parts for _y, px, pz in pts[:k] if hypot(px - x, pz - z) < cell)
+        if not low:
+            continue
+        high = 0
+        for pts, k in parts:
+            high += sum(1 for _y, px, pz in pts[k:] if hypot(px - x, pz - z) < cell)
+            if high >= low:
+                break
+        if low > (low + high) // 2 and low + high >= 10:
+            out.append(i)
+    return out
+
+
 def lookout_points() -> list:
     """The current map's lookout path points (memoised per nav graph)."""
     nodes = _NAV.get("nodes") or []
@@ -2327,26 +2450,7 @@ def lookout_points() -> list:
     memo = _STATE.get("lookouts_memo")
     if memo is not None and memo[0] == key:
         return memo[1]
-    out = []
-    if heat and len(nodes) >= 20:
-        hs = [heat.get(nav_cell(n), 0) for n in nodes]
-        floor = max(sorted(hs)[len(hs) // 2], 1)
-        cell = LOOKOUT_RADIUS
-        grid: dict = {}
-        for i, n in enumerate(nodes):
-            grid.setdefault((int(n[0] // cell), int(n[2] // cell)), []).append(i)
-        for i, n in enumerate(nodes):
-            if hs[i] < floor:
-                continue
-            gx, gz = int(n[0] // cell), int(n[2] // cell)
-            near = [nodes[j][1] for dx in (-1, 0, 1) for dz in (-1, 0, 1)
-                    for j in grid.get((gx + dx, gz + dz), ())
-                    if math.hypot(nodes[j][0] - n[0], nodes[j][2] - n[2]) < LOOKOUT_RADIUS]
-            if len(near) < 10:
-                continue
-            near.sort()
-            if n[1] >= near[len(near) // 2] + LOOKOUT_RISE:
-                out.append(i)
+    out = _find_lookouts(nodes, heat)
     _STATE["lookouts_memo"] = (key, out)
     return out
 
@@ -2375,7 +2479,7 @@ def _lookout_goal(bot: dict, rng, goal: int) -> int:
 def _lookout_arrived(bot: dict, here: int, now: float, rng) -> bool:
     """The bot got to the lookout it was sent to: it holds it a while."""
     target = bot.pop("lookout", None)
-    if target is None or target != here or not _STATE.get("bot_lookouts", True):
+    if target is None or target != here or not _STATE.get("bot_lookouts", True) or _by_own_spawn(bot):
         return False
     bot["hold_until"] = now + rng.uniform(*LOOKOUT_HOLD)
     return True
@@ -2404,6 +2508,15 @@ HOLD_SPOT_COOLDOWN = (12.0, 25.0)  # s after a hold (or a pass) before the next
 HOLD_SPOT_QUIET = 5.0            # s since it last saw an enemy
 HOLD_SPOT_MATE = 400.0           # cm: a teammate holding this close takes the spot
 HOLD_SPOT_CELL = 400.0           # cm, lookup grid
+
+
+# Not right beside its own spawn (Dec 25, a player on Airport's Secure Point): some
+# of the players' hold spots lie 1.5 to 15 m from a spawn point, and a bot that had only just set out stopped there for up
+# to 12 s. Match setting "bot_hold_spawn_cm" (default 0 = as before): nearer to where its life began than that, a bot
+# holds no such spot and no lookout.
+def _by_own_spawn(bot: dict) -> bool:
+    near, at, pos = _STATE.get("hold_spawn_cm") or 0.0, bot.get("spawn"), bot.get("pos")
+    return bool(near and at and pos) and math.hypot(pos[0] - at[0], pos[2] - at[2]) < near
 
 
 def set_hold_spots(rows) -> None:
@@ -2578,7 +2691,7 @@ def _try_hold_spot(bot: dict, now: float, rng, sure: bool = False) -> bool:
     came for this spot (_hold_goal_arrived), no coin toss."""
     if not _STATE.get("bot_hold_spots") or not _STATE.get("hold_spots") or _STATE.get("hunt_all"):
         return False
-    if _no_watching(bot):
+    if _no_watching(bot) or _by_own_spawn(bot):
         return False
     if (bot.get("target") is not None or bot.get("push") or bot.get("climb") or bot.get("focus") is not None
             or bot.get("flag_run") or now < bot.get("hold_spot_next", 0.0)
@@ -2782,6 +2895,26 @@ def _falling(bot: dict, now: float) -> bool:
     return True
 
 
+# Standing in the air to fight (Dec 27, players; the bot check's log: Dam, 4.5 m up off the roof's edge,
+# a bot with an enemy in sight and no path). Players jumped through that spot, so it has path points, and _on_walked_floor took
+# them for a floor: a bot that stopped there stayed there. Match setting "bot_air_spots_fall" (default off = as before): at
+# these spots, looked at one by one (Dec 13, AIR_UP_MIN: nothing is there), a stopped bot more than AIR_UP_MIN over every
+# floor comes down, and plans its way anew from where it lands.
+AIR_SPOTS = {"dam": ((620.0, -920.0, 250.0), (680.0, 970.0, 150.0))}      # map -> (x, z, cm around)
+
+
+def _open_air(pos) -> bool:
+    if not _STATE.get("air_spots_fall") or not any(math.hypot(pos[0] - x, pos[2] - z) <= r
+                                                   for x, z, r in AIR_SPOTS.get(str(_STATE.get("map_name"))) or ()):
+        return False
+    grid = _STATE.get("sight3d")
+    if grid is None:
+        return False
+    x, y, z = pos
+    f = _audit_floor(grid, _movers(), x, y, z)
+    return f is not None and y - f > AIR_UP_MIN
+
+
 def _settle(bot: dict, now: float) -> bool:
     """Bring a stopped bot hanging in the air down to the floor (one tick's
     worth). True while it is falling."""
@@ -2790,6 +2923,8 @@ def _settle(bot: dict, now: float) -> bool:
     ride = bot.get("elev")
     if ride is not None and (_elevator_for(ride.get("to", -1)) or {}).get("car"):
         return False                     # riding a cable car or gondola, over the drop under it
+    if ride is not None and _STATE.get("no_up_jumps"):
+        return False                     # in a lift's car: its height is the ride's (_elevator_step)
     g = _STATE.get("sight3d")
     pos = bot.get("pos")
     if g is None or pos is None:
@@ -2807,8 +2942,10 @@ def _settle(bot: dict, now: float) -> bool:
         if bot.get("held_at") == key:
             return False
         if _on_walked_floor(pos):
-            bot["held_at"] = key           # where players walked: leave it (checked once here)
-            return False
+            if not _open_air(pos):
+                bot["held_at"] = key       # where players walked: leave it (checked once here)
+                return False
+            bot["path"] = []               # (its way went on up there)
         bot["fall_t"] = now
     dt = min(0.25, max(0.05, now - bot.get("fall_t", now)))
     bot["fall_t"] = now
@@ -3688,8 +3825,8 @@ def state_inner(tick: int, time_bytes: bytes | None) -> list[bytes]:
                 elif bot.get("push"):
                     # a long fight: keep moving while shooting, facing the enemy
                     _advance(bot, now)
-                    if bot.get("aim_yaw") is not None:
-                        bot["yaw"] = bot["aim_yaw"]
+                    if bot.get("aim_yaw") is not None and not (bot.get("gait") == "sprint" and _knife_pace(bot)):
+                        bot["yaw"] = bot["aim_yaw"]        # (sprinting at them with a knife, it faces the way it goes)
                 else:
                     bot["last"] = now
                     bot["moving"] = False
@@ -3711,11 +3848,12 @@ def state_inner(tick: int, time_bytes: bytes | None) -> list[bytes]:
                 r[6] = aim_state(bot, now) if _STATE.get("aim_states", True) else STATE_BYTE
                 if bot.get("moving"):
                     sprinting = bot.get("gait") == "sprint"
+                    fast = (_knife_pace(bot) or (0, BOT_SPRINT_SPEED))[1]
                     if vault is not None:
                         struct.pack_into("<If", r, 7, (vault << 8) | (0x8000 if sprinting else 0),
-                                         (BOT_SPRINT_SPEED if sprinting else BOT_RUN_SPEED) / 1000.0)
+                                         (fast if sprinting else BOT_RUN_SPEED) / 1000.0)
                     elif sprinting:
-                        struct.pack_into("<If", r, 7, SPRINT_FLAGS, BOT_SPRINT_SPEED / 1000.0)
+                        struct.pack_into("<If", r, 7, SPRINT_FLAGS, fast / 1000.0)
                     else:
                         # the way it goes against the way it faces (_fight_gait)
                         struct.pack_into("<If", r, 7, (int(bot.get("move_code", RUN_FLAGS >> 8)) & 0xFF) << 8,
@@ -4087,11 +4225,14 @@ KILL_OP = b"\xae"          # KillPlayer (kill): the death and its kill feed line
 
 def kill(victim: int, killer: int, weapon: int, obj: int = 0,
          killer_kills: int = 1, victim_kills: int = 0, assists=(), kind: int = 1,
-         killer2: int | None = None, team_point: int = 1, flags: int = 0) -> bytes:
+         killer2: int | None = None, team_point: int = 1, flags: int = 0, combo: int = 1) -> bytes:
     """KillPlayer ae (handler 0x14030FAE0): u8 0, u32 killer, u32 victim,
     u16 weapon, u16, u32 flags, u16, u32 killer, u32 object, u32 time, u8 1,
     u8 n + n x u32 assist player ids, u8 killer's kill count, u8 victim's kill
-    count (both set the scoreboard Kills column, 0xFF = leave), u8 1. The
+    count (both set the scoreboard Kills column, 0xFF = leave), u8 combo (which
+    kill of the killer's chain it is: 1 to 7 in 14,000 official kills,
+    0 for a self-kill; from the 10th on the "Infinity Kill" banner adds "+1",
+    "+2" ... from it; ours always said 1). The
     victim's deaths go up by one on the client. kind (the second u16) is the
     kill type, the same as the killer's RewardInfo reason: 1 a kill, 0x8001
     a headshot kill (official: every cd matched its ae). killer2 (the second
@@ -4106,7 +4247,7 @@ def kill(victim: int, killer: int, weapon: int, obj: int = 0,
     return (b"\xae\x00" + struct.pack("<IIHHIHIII", killer, victim, weapon, team_point, flags, kind,
                                       killer if killer2 is None else killer2, obj, _now_ms())
             + b"\x01" + bytes([len(assists)]) + b"".join(struct.pack("<I", a) for a in assists)
-            + bytes([min(killer_kills, 254), min(victim_kills, 254)]) + b"\x01")
+            + bytes([min(killer_kills, 254), min(victim_kills, 254), max(0, min(int(combo), 254))]))
 
 
 # Scoreboard stats per entity for the current match.
@@ -4218,6 +4359,8 @@ def set_extras(settings: dict) -> None:
     _STATE["bot_snowball_reload"] = settings.get("bot_snowball_reload", False) is True
     _STATE["bot_snowball_throw"] = settings.get("bot_snowball_throw", False) is True      # _snow_wind (Dec 23)
     _STATE["bot_snowball_impact"] = settings.get("bot_snowball_impact", False) is True    # _snow_land (Dec 23)
+    _STATE["bot_snowball_flight"] = settings.get("bot_snowball_flight", False) is True    # _snow_flight (Dec 27)
+    _STATE["bot_grenade_ground"] = settings.get("bot_grenade_ground", False) is True      # grenade_ground_path (Dec 27)
     _STATE["spawn_avoid_drones"] = settings.get("spawn_avoid_drones", True) is not False
     _STATE["spawn_camp_fallback"] = settings.get("spawn_camp_fallback", True) is not False
     _STATE["bot_elevators"] = settings.get("bot_elevators", True) is not False
@@ -4237,6 +4380,10 @@ def set_extras(settings: dict) -> None:
         _STATE["stop_ease_s"] = 0.0
     _STATE["bot_lookouts"] = bool(settings.get("bot_lookouts", True))
     _STATE["bot_hold_spots"] = settings.get("bot_hold_spots", False) is True
+    try:
+        _STATE["hold_spawn_cm"] = max(0.0, min(10000.0, float(settings.get("bot_hold_spawn_cm", 0) or 0)))     # _by_own_spawn
+    except (TypeError, ValueError):
+        _STATE["hold_spawn_cm"] = 0.0
     _STATE["bot_map_sight"] = settings.get("bot_map_sight", False) is True
     # bots slow down aiming or strafing while they fight (_fight_gait)
     _STATE["strafe_gaits"] = bool(settings.get("strafe_gaits", True))
@@ -4287,6 +4434,7 @@ def set_extras(settings: dict) -> None:
     _STATE["knife_give_up"] = settings.get("bot_knife_give_up", True) is not False     # _knife_no_way
     _STATE["knife_last_leg"] = settings.get("bot_knife_last_leg", False) is True     # _knife_leg_step
     _STATE["melee_no_watch"] = settings.get("bot_melee_no_watch", False) is True         # _no_watching (Dec 23)
+    _STATE["knife_pace"] = settings.get("bot_knife_pace", False) is True                 # _knife_pace (Dec 27)
     _STATE["melee_keep_route"] = settings.get("bot_melee_keep_route", False) is True     # _kept_melee_route (Dec 23)
     _STATE["unstrand_pockets"] = settings.get("bot_unstrand_pockets", False) is True  # _unstrand
     _STATE["on_leg_start"] = settings.get("bot_on_leg_start", False) is True       # _from_here
@@ -4331,6 +4479,7 @@ def set_extras(settings: dict) -> None:
     except (TypeError, ValueError):
         _STATE["yaw_turn_rate"] = 0.0
     _STATE["route_variety"] = settings.get("bot_route_variety", False) is True     # _varied_route (Dec 13)
+    _STATE["air_spots_fall"] = settings.get("bot_air_spots_fall", False) is True                  # _open_air
     _STATE["nav_air_up_maps"] = [str(m) for m in (settings.get("nav_air_up_maps") or []) if isinstance(m, str)]
     _STATE["ctf_objectives"] = bool(settings.get("ctf_objectives", True))   # ctf.py: own dropped flag, its carrier, the enemy flag
     _STATE["ctf_carrier_no_gun"] = bool(settings.get("ctf_carrier_no_gun", True))   # weapon_drop: a flag carrier bot drops no gun
@@ -4352,6 +4501,7 @@ def set_extras(settings: dict) -> None:
     # a stopped bot hanging in the air comes down to the floor (_settle)
     _STATE["settle"] = bool(settings.get("bot_settle", True))
     _STATE["fall_time"] = settings.get("bot_fall_time", False) is True              # _falling
+    _STATE["no_up_jumps"] = settings.get("bot_no_up_jumps", False) is True          # _start_level, _advance, _settle
     # bursts at a player standing still are on target more often (AIM_STILL)
     try:
         _STATE["aim_still"] = max(0.0, min(1.0, float(settings.get("bots_aim_still", AIM_STILL) or 0)))
@@ -4398,6 +4548,8 @@ def set_extras(settings: dict) -> None:
     _STATE["knife_blast_on_trigger"] = bool(settings.get("knife_blast_on_trigger", True))
     # ... and goes off by itself if that never comes (KNIFE_FALLBACK_SECONDS)
     _STATE["knife_fallback"] = bool(settings.get("knife_fallback", True))
+    # ... and at once where it stuck when the 1 came before that place was known
+    _STATE["knife_trigger_kept"] = settings.get("knife_trigger_kept", False) is True
     # the Ballistic Shield's handgun (210) hits as the Desert Eagle (185) does (SHIELD_PISTOL_LIKE)
     _STATE["shield_pistol_deagle"] = bool(settings.get("shield_pistol_deagle", False))
     # fighting bots keep to their floor, never by a ladder (FIGHT_MOVE_RISE)
@@ -4532,7 +4684,7 @@ def kill_kind(victim: int, killer: int, weapon: int, now: float | None = None, d
     v.update(streak=0, chain=0, killed_by=kk)
     # what this kill was, whichever kind wins (missions count revenges and
     # shutdowns that a king slayer replaced: login_flow._kill_progress)
-    _STATE["kind_facts"] = {"revenge": bool(revenge), "shutdown": victim_streak >= 3,
+    _STATE["kind_facts"] = {"chain": chain, "revenge": bool(revenge), "shutdown": victim_streak >= 3,
                             # the chain's own kind when a shutdown, king slayer or
                             # revenge takes its place (combo_reward_hook)
                             "combo": ({2: 0x03, 3: 0x04, 4: 0x05, 5: 0x06, 6: 0x08, 7: 0x09, 8: 0x02}.get(chain, 0x14)
@@ -4971,7 +5123,7 @@ def kill_msgs(victim: int, killer: int, weapon: int, via: int | None = None, obj
         feed = kill(victim, killer, weapon, obj=obj, killer_kills=ks["kills"], victim_kills=vs["kills"],
                     assists=[_pid(a) for a in helpers], kind=kind, killer2=via,
                     team_point=0 if killer == victim else _team_point(killer),
-                    flags=kill_flags(weapon, via))
+                    flags=kill_flags(weapon, via), combo=0 if killer == victim else int(facts.get("chain") or 1))
     # the victim leaves a Secure Point zone before its KillPlayer, as
     # official (login_flow -> scp.leave_now)
     zone = []
@@ -6339,7 +6491,8 @@ def on_throw(throw: bytes, broadcast, sender: int | None = None) -> None:
     dx, dy, dz = struct.unpack_from("<3f", body, 24)
     _STATE.setdefault("last_throw", {})[thrower] = (dx, dz)
     fuse_s = min(max(fuse, 500), 10000) / 1000.0
-    path = grenade_path((px, py, pz), (dx, dy, dz), fuse_s)
+    lies = thrower in _STATE["bots"] and _STATE.get("bot_grenade_ground", False)
+    path = (grenade_ground_path if lies else grenade_path)((px, py, pz), (dx, dy, dz), fuse_s)
     start = time.monotonic()
     with _STATE["lock"]:
         for i, (t, pos) in enumerate(path):
@@ -6368,7 +6521,7 @@ def on_throw(throw: bytes, broadcast, sender: int | None = None) -> None:
             return
         broadcast([b"\x99\x01" + struct.pack("<IIII", obj, 1, 0, _now_ms()),
                    b"\x8f" + struct.pack("<I3f3ffB", obj, ex, ey, ez, 0.0, 0.0, 0.0, 10.0, 0)])
-        explode_at(obj, (ex, ey - EYE_HEIGHT, ez), broadcast)
+        explode_at(obj, (ex, ey - (GRENADE_LIES_CM if lies else EYE_HEIGHT), ez), broadcast)
     with _STATE["lock"]:
         _STATE["timers"].append((start + fuse_s + GRENADE_REPORT_WAIT, fallback))
 
@@ -6962,6 +7115,10 @@ STUCK_BLAST_UP_CM = 50.0
 # dies before their knife's 1.2 s trigger: their game never sends the 1, so it went off only at the 10 s 8f. Now a stuck
 # knife nobody set off goes off KNIFE_FALLBACK_SECONDS after it stuck (mine_triggers); "knife_fallback": false = off.
 KNIFE_FALLBACK_SECONDS = 1.8
+# (Dec 27) Of 192 explosive knives in the matches of Dec 25 to 27 two went off 6.2 and 9.6 s after the throw, on a line that
+# lost packets: the thrower's game had set them off after 1.8 s, but its f5 (where it stuck) came late, at 4.4 and 7.8 s, so
+# there was no place yet and the 1 was lost; the f5 then started KNIFE_FALLBACK_SECONDS. Match setting
+# "knife_trigger_kept" (off): the 1 is remembered, and the knife goes off as soon as its place is known.
 
 
 def note_stuck(obj: int, at) -> None:
@@ -7025,6 +7182,8 @@ def thrown_object_state(payload: bytes, sender: int | None, broadcast) -> bool:
                 if spot is not None:
                     _GRENADES.pop(obj, None)
                     _note_set_off(obj, time.monotonic())
+                elif _STATE.get("knife_trigger_kept"):
+                    g["triggered"] = True              # mine_triggers, once its f5 is here
         if spot is not None:
             broadcast([b"\x99\x01" + struct.pack("<IIII", obj, 1, 0, _now_ms()),
                        b"\x8f" + struct.pack("<I3f3ffB", obj, *spot, 0.0, 0.0, 0.0, GRENADE_ACTIVATE_F, 0)])
@@ -7464,7 +7623,8 @@ def mine_triggers(broadcast) -> None:
             if (not g.get("placed") and g.get("stuck_t") is not None
                     and int(g.get("weapon") or 0) in STICK_TRIGGER_WEAPONS):
                 # an explosive knife its thrower's game never set off (they died): at its trigger time + a margin
-                if _STATE.get("knife_fallback", True) and now - g["stuck_t"] >= KNIFE_FALLBACK_SECONDS:
+                if _STATE.get("knife_fallback", True) and (
+                        g.get("triggered") or now - g["stuck_t"] >= KNIFE_FALLBACK_SECONDS):
                     spot = _stuck_spot(g)
                     if spot is not None:
                         _GRENADES.pop(obj, None)
@@ -7655,6 +7815,13 @@ def _grenade_throw(ent: int, src, dst, weapon: int = BOT_GRENADE):
     if d < 1.0 or k >= 1.0:
         return None
     th = 0.5 * math.asin(k)
+    if _STATE.get("bot_grenade_ground"):
+        # it comes down on the floor at dst, not at the height of the hand (grenade_ground_path)
+        dy, v2 = float(dst[1]) + GRENADE_LIES_CM - hy, THROW_SPEED * THROW_SPEED
+        root = v2 * v2 - GRAVITY * (GRAVITY * d * d + 2.0 * dy * v2)
+        if root < 0.0:
+            return None
+        th = math.atan((v2 - math.sqrt(root)) / (GRAVITY * d))
     u = (math.cos(th) * dx / d, math.sin(th), math.cos(th) * dz / d)
     flight = d / (THROW_SPEED * math.cos(th))
     full = _STATE.get("bot_grenade_fuse_ms", BOT_GRENADE_FUSE_MS)
@@ -7926,12 +8093,47 @@ def bot_snowball(ent: int, src, dst, aim_h: float, now: float, tcp: list, broadc
     tcp.append(b"\x9b" + struct.pack("<HI", SNOWBALL_GUN, obj) + body + b"\x01"
                + struct.pack("<II", SNOWBALL_FUSE_MS, ent) + b"\x00\x00")
 
+    lands = n / SNOWBALL_SPEED + 0.2
+    if _STATE.get("bot_snowball_flight"):
+        lands = _snow_flight(obj, (sx, sy, sz), d, n, now, broadcast)
+
     def gone(obj=obj):
         # (Dec 22) and PickupFieldObject b4, as for a player's ball (login_flow._snowball_gone): 99 01 alone left every
         # ball a bot threw lying in the other games
         broadcast([_state_msg(obj, 1), b"\xb4" + struct.pack("<II", ent, obj)])
-    _STATE["timers"].append((now + min(SNOWBALL_FUSE_MS / 1000.0, n / SNOWBALL_SPEED + 0.2), gone))
+    _STATE["timers"].append((now + min(SNOWBALL_FUSE_MS / 1000.0, lands), gone))
     return obj
+
+
+# The ball flies (Dec 27, a tester). Somebody else's thrown object only moves in a game as the
+# server says where it is (AllFieldObjectStateInfo ce; a player's own game reports it, 0x14039e8a0 / 0x1400b8760); a bot's ball
+# had no such message, so it hung where it left the hand until it was taken away. With match setting "bot_snowball_flight" (off
+# unless set) it goes to where it was thrown in an arc, and is gone where it meets something solid.
+SNOW_FLIGHT_STEP = 0.1
+SNOW_GONE_AFTER = 0.1
+
+
+def _snow_flight(obj: int, src, d, n: float, now: float, broadcast) -> float:
+    """The ball's places on its way, sent as they come due; the time until it is gone. Call with the lock held."""
+    whole = n / SNOWBALL_SPEED
+    rise = GRAVITY * whole * whole / 8.0
+    grid = _STATE.get("sight3d")
+
+    def at(t):
+        s = min(1.0, t / whole) if whole > 0 else 1.0
+        return (src[0] + d[0] * s, src[1] + d[1] * s + 4.0 * rise * s * (1.0 - s), src[2] + d[2] * s)
+    end, t = whole, 0.0
+    while grid is not None and t < whole:
+        t += 0.01
+        if t > 0.05 and grid.solid_at(at(t)):
+            end = max(0.02, t - 0.01)
+            break
+    times = [k * SNOW_FLIGHT_STEP for k in range(int(end / SNOW_FLIGHT_STEP) + 1)]
+    if end - times[-1] > 0.02:
+        times.append(end)
+    for i, t in enumerate(times):
+        _STATE["timers"].append((now + t, lambda i=i, p=at(t): broadcast([object_state(obj, i, p)])))
+    return end + SNOW_GONE_AFTER
 
 
 # A bot's snowball is thrown, not fired (Dec 23). Ours sent a gun's shot with it: ChangeSubAction f3 03 (S_FIRE), the
@@ -8322,6 +8524,64 @@ def grenade_path(pos, direction, duration):
             y = ground
             vy = -vy * BOUNCE
             vx, vz = vx * ROLL, vz * ROLL
+        out.append((t, (x, y, z)))
+    return out
+
+
+# A bot's grenade on the ground (Dec 27, a tester). The flight above bounces at the
+# height it left the hand, 1.5 m over the floor, and goes through walls: a bot's frag stopped in the air and lay there until it
+# went off. A player's own game works its flight out and tells us (_REPORTED); a bot has none. In the recordings a frag comes to
+# rest on the floor (hand at y 160, at rest at 80; hand at 653, at rest 515). With match setting "bot_grenade_ground" (off
+# unless set) a bot's grenade falls to the floor, bounces off walls and rolls out, on the map's sight grid.
+GRENADE_LIES_CM = 5.0
+GROUND_STEP = 0.01          # s: 13 cm at most, a voxel of the grid
+SKID, ROLL_DRAG = 0.4, 6.0  # what a bounce on the floor leaves of its pace, and 1/s once it rolls: it ends up as far past where it
+#                             was thrown as before (1 to 3.7 m), so it hurts as it did
+NO_FLOOR_CM = 3000.0        # nothing solid that far down: the grid has a gap there
+
+
+def grenade_ground_path(pos, direction, duration):
+    """grenade_path, on the map as it is."""
+    grid = _STATE.get("sight3d")
+    x, y, z = (float(v) for v in pos)
+    vx, vy, vz = (c * THROW_SPEED for c in direction)
+    feet = y - EYE_HEIGHT + GRENADE_LIES_CM
+    solid = grid.solid_at if grid is not None else (lambda p: False)
+    free = not solid((x, y, z))          # a hand in a wall: until it is out, nothing stops it
+    out, t, n = [], 0.0, 0
+    per = int(round(STEP / GROUND_STEP))
+    while t + STEP <= duration + 1e-9:
+        for _ in range(per):
+            vy -= GRAVITY * GROUND_STEP
+            nx, ny, nz = x + vx * GROUND_STEP, y + vy * GROUND_STEP, z + vz * GROUND_STEP
+            hit = solid((nx, ny - GRENADE_LIES_CM, nz))
+            if not free:
+                free, hit = not hit, False
+            if not hit and vy < 0 and ny < feet and (grid is None or grid.floor_below(nx, y, nz, NO_FLOOR_CM) is None):
+                hit = True               # no floor known here: as high as the thrower stood
+                floor = True
+            elif hit:
+                floor = solid((x, ny - GRENADE_LIES_CM, z))
+            if not hit:
+                x, y, z = nx, ny, nz
+                continue
+            if not floor:                # a wall
+                vx, vz = -vx * BOUNCE, -vz * BOUNCE
+                y = ny
+                continue
+            if vy < 0 and -vy < 150.0:   # it rolls
+                vy = 0.0
+                k = max(0.0, 1.0 - ROLL_DRAG * GROUND_STEP)
+                vx, vz = vx * k, vz * k
+            else:
+                vy = -vy * BOUNCE
+                vx, vz = vx * SKID, vz * SKID
+            if not solid((nx, y - GRENADE_LIES_CM, nz)):
+                x, z = nx, nz
+            else:
+                vx = vz = 0.0
+        n += 1
+        t = n * STEP
         out.append((t, (x, y, z)))
     return out
 
@@ -12554,7 +12814,7 @@ def _knife_leg_step(bot: dict, tpos, dt: float, stop: float | None = None, speed
     room = d - (KNIFE_REACH * 0.6 if stop is None else stop)
     bot["gait"] = "run"
     if speed is None:
-        speed = BOT_RUN_SPEED
+        speed = (_knife_pace(bot) or (BOT_RUN_SPEED,))[0]
         bot["move_code"], bot["move_speed"] = RUN_FLAGS >> 8, speed
     if room <= 0 or d <= 0:
         bot["moving"] = False

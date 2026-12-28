@@ -119,6 +119,16 @@ This one isn't there yet. Add it under the first `{`, like the admins line:
 | --- | --- |
 | Nobody can make a new account any more. The ones that are there go on. | `"new_accounts": false,` |
 
+**Everything unlocked for everybody:** find the line `"progression": {` in the file and make a new line right under it:
+
+```
+  "unlock_all_accounts": "all",
+```
+
+Every player then has every gun, attachment, skin and piece of gear that the game shows, and every gun counts as level 100, so that all its
+attachments can be put on. Items that the game hides or never finished stay hidden. Some locks on the Loadout page are the game's own: a
+launcher takes no attachments, and a character like Hawk wears no gear. Take the line out again and everybody has what they earned or bought before.
+
 **For one match only** you need no file. Make a room with **Create Match**: there you choose the map, the mode, the time, the score, friendly
 fire and more, as in the original game. In the room's chat, `!bots 3` sets the bots a side, from 0 to 6.
 

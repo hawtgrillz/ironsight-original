@@ -26,6 +26,25 @@ You can change them in one settings file. A Ranked Match waits for 10 players, a
 about playing with others, in the same house or over the internet, and [Known limits](KNOWN_LIMITS.md) lists what we know doesn't work or isn't
 tested.
 
+## What's new in 2026.12.28.2
+
+Repairs of our own server. Nothing about the game's rules has changed.
+
+- **28 emblems and titles stay yours.** They are the rewards of achievements like Team MVP. They used to vanish from the inventory after you
+  received them. If you have finished such an achievement already, its emblem or title is there again.
+- **Results:** after a custom match, the page about your gun shows that match. Accuracy counts one hit for each shot that hit, also for
+  shotguns.
+- **Kill chains:** the banner of a very long chain counts on. It always got a 1 before.
+- **Storage:** the red dot is only there when something waits for you.
+- **Clans:** the clan page shows each member's level as it is now.
+- **Gifts** cost what the store asks for the same thing.
+- **Start of a match:** if only a spectator has loaded, the countdown waits for the players.
+- **Exit** works even if the connection to the match is stuck.
+- **Bots** don't stop to look around right beside the place where they start.
+- **If you run a server:** one line in the settings gives everybody every item. The [admin guide](ADMIN.md#change-the-rules) shows it.
+
+Accounts and progress stay when you [update](docs/local_server.md#updating-saving-and-removing). Server owners' own settings stay too.
+
 ## What is different from the original game
 
 The aim is the game's last version, as the official servers ran it. These things are not the same, most of them because

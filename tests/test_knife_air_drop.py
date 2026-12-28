@@ -70,6 +70,29 @@ class KnifeInTheAir(unittest.TestCase):
         self.assertNotIn(OBJ, bots._THROWN)
         self.assertEqual([bytes(m[:1]) for m in self.sent[1:]], [b"\xfb", b"\x99", b"\x8f"])
 
+    def test_a_longer_wait(self):
+        """"knife_air_gone_s": 18: the thrower's own game lets go after 15 to 16 s and reports then."""
+        self.settings["knife_air_gone_s"] = 18
+        lf.knife_hit(None, f5((300, 150, 0)))
+        for _ in range(9):
+            self.later(1.6)
+        self.assertIn(OBJ, bots._THROWN)                    # 14.4 s: still there
+        lf.knife_hit(None, f5((-5, 4, 0)))                  # it landed
+        for _ in range(6):
+            self.later(1.6)
+        self.assertIn(OBJ, bots._THROWN)
+        self.assertEqual([bytes(m[:1]) for m in self.sent].count(b"\xfb"), 1)
+        for value, wait in ((18, 18.0), (None, 2.5), (True, 2.5), ("x", 2.5), (1, 2.5), (900, 60.0)):
+            self.settings["knife_air_gone_s"] = value
+            self.assertEqual(lf._knife_air_gone_s(), wait, value)
+
+    def test_no_report_at_all_it_goes_after_that_wait(self):
+        self.settings["knife_air_gone_s"] = 18
+        lf.knife_hit(None, f5((300, 150, 0)))
+        for _ in range(14):
+            self.later(1.6)
+        self.assertNotIn(OBJ, bots._THROWN)
+
     def test_in_a_wall_it_stays(self):
         lf.knife_hit(None, f5((20, 150, 0)))
         self.sent.clear()

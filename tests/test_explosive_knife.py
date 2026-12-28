@@ -126,6 +126,26 @@ class KnifeFallback(ExplosiveKnife):
         bots.mine_triggers(self.sent.extend)
         self.assertEqual(len(self.blasts), 1)
 
+    def test_the_trigger_before_the_place_is_kept(self):
+        """Its game's 1 at 1.8 s, the f5 only at 4.4 s (a line that lost it on the way)."""
+        for on, blasts in ((True, 1), (False, 0)):
+            bots._GRENADES.clear()
+            self.blasts.clear()
+            self.sent.clear()
+            bots._STATE["knife_trigger_kept"] = on
+            self.addCleanup(bots._STATE.pop, "knife_trigger_kept", None)
+            obj = throw(KNIFE)
+            self.assertTrue(bots.thrown_object_state(state(obj, 1), THROWER, self.sent.extend))
+            bots.mine_triggers(self.sent.extend)
+            self.assertEqual(self.blasts, [])                    # nobody knows where yet
+            bots.note_stuck(obj, (100.0, 20.0, 300.0))
+            bots.mine_triggers(self.sent.extend)
+            self.assertEqual(self.blasts, [(100.0, 20.0, 300.0)] * blasts)
+            self.assertEqual(obj in bots._GRENADES, not on)
+        self.age(obj, bots.KNIFE_FALLBACK_SECONDS)               # off: 1.8 s later, as before
+        bots.mine_triggers(self.sent.extend)
+        self.assertEqual(len(self.blasts), 1)
+
     def test_a_knife_in_flight_waits(self):
         obj = throw(KNIFE)
         bots._GRENADES[obj]["t"] -= 30

@@ -480,7 +480,9 @@ def note_member(aid: int, handle: str | None = None, level: int | None = None,
         m["seen"] = int(time.time() if now is None else now)
         if changed:
             _save()
-        return clan
+        # (Dec 26, a player: the clan page's level badge is wrong) the clan with these changes in it: the copy from before
+        # them went out, so the page showed each member the level they had at their lobby before
+        return clan_of(aid)
 
 
 # Dec 17 (the owner): a clan battle moves
@@ -700,6 +702,11 @@ def changed_msg(clan: dict) -> bytes:
 
 def state_msg(cid: int, aid: int, state: int) -> bytes:
     return b"\x6a\x0a" + struct.pack("<III", cid, aid, state)
+
+
+def level_msg(cid: int, aid: int, level: int) -> bytes:
+    """6a 0b: a member's level (0x1402dbdbe)."""
+    return b"\x6a\x0b" + struct.pack("<IIH", cid, aid, max(1, min(int(level), 0xFFFF)))
 
 
 def grade_msg(cid: int, aid: int, grade: int) -> bytes:

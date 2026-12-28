@@ -14,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from sightline_dev import login_flow  # noqa: E402
+from quiet_pumps import setUpModule, tearDownModule  # noqa: E402,F401
 from test_knock_down import KnockDown, A, B, ENEMY  # noqa: E402
 
 bots = login_flow.bots

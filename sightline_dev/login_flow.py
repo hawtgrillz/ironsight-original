@@ -7354,6 +7354,7 @@ def join_match(session, handle: str) -> list[bytes]:
             # nothing from an earlier match shows on this one's results
             _PROG_JOIN.pop(session.account_id, None)
             _PROG_RESULTS.pop(session.account_id, None)
+            _LAST_WEAPON_STATS.pop(session.account_id, None)
             weaponrec.drop(session.account_id)
         else:
             _CUSTOM_MATCH.discard(session.account_id)
@@ -8532,6 +8533,15 @@ bots.knife_trace = _knife_trace
 KNIFE_AIR_CM = 45.0
 KNIFE_AIR_CHECK_S = 1.5
 KNIFE_AIR_GONE_S = 2.5
+# (Dec 27, a tester: a thrown knife vanishes when a teammate steps over it) Nobody had picked it up: it was this time running
+# out, about 4.5 s after the throw. The thrower's game takes no notice of the fb (launchers before "own_knife_falls"), lets the
+# knife go by itself 15 to 16 s after the throw and only then reports where it lies. Match setting "knife_air_gone_s" (unset =
+# KNIFE_AIR_GONE_S, 2.5 to 60): how long to wait for that report; 18 = longer than the game itself needs.
+
+
+def _knife_air_gone_s() -> float:
+    v = match_settings().get("knife_air_gone_s")
+    return min(60.0, max(KNIFE_AIR_GONE_S, float(v))) if isinstance(v, (int, float)) and not isinstance(v, bool) else KNIFE_AIR_GONE_S
 
 
 def _solid_near(at, reach: float = KNIFE_AIR_CM):
@@ -8591,7 +8601,7 @@ def _knife_air_check(obj: int, g: dict) -> None:
                 g["air_fb"] = now
                 _broadcast([b"\xfb" + struct.pack("<I", obj)])
                 _knife_trace("fb", obj, why="air", at=g["at"])
-            elif now - fell >= KNIFE_AIR_GONE_S:
+            elif now - fell >= _knife_air_gone_s():
                 bots._THROWN.pop(obj, None)
                 _broadcast(bots._thrown_gone(obj, g))
                 _knife_trace("gone", obj, why="air", moved=g["at_time"] > fell)
@@ -12466,8 +12476,8 @@ def screen_gone(account_id, launch=None) -> None:
     """A player left the server before their match: nobody waits for them (the match's process is told)."""
     try:
         aid = int(account_id)
-        _COMING.pop(aid, None)
-        if _SCREEN_COMING.pop(aid, None) is not None:
+        coming = _COMING.pop(aid, None) is not None
+        if _SCREEN_COMING.pop(aid, None) is not None or (coming and _spectators_alone(_LOAD_WAIT, coming=False)):
             _load_wait_check()
         r = _router()
         if r is not None and launch is not None and r.worker_of(launch) is not None:
@@ -12476,9 +12486,28 @@ def screen_gone(account_id, launch=None) -> None:
         _log_error("screen gone", exc)
 
 
+# A spectator's game loads first (no character of its own: 0.8 s, Dec 27, two matches), so the match counted as loaded
+# with nobody but them in it, and round 1's start countdown (4 s) ran out while the
+# players still loaded: in one match the last two came in 2 s before the round. Match setting "load_wait_players" (default
+# off = as before): spectators alone don't start the round while a player sent into this match is still on the way
+# (_coming: COMING_SECONDS at most), and the usual wait counts from the first player, not from the spectator.
+def _spectators_alone(w: dict, coming: bool = True) -> bool:
+    """This start's group has only spectators in it so far (coming: and a player is still on the way)."""
+    if not w or w.get("released") or match_settings().get("load_wait_players", False) is not True:
+        return False
+    here = list(matchstate.MATCH.players.values())
+    group = [p for p in here if p.launch_id in (w.get("members") or ())]
+    if not group or not all(is_spectator(p) for p in group):
+        return False
+    return not coming or any(room_team(a) != SPECTATOR_TEAM for a in _coming(but={p.account_id for p in here}))
+
+
 def _load_wait_limit(w: dict) -> float:
-    """How long this start waits at most: longer while someone given the loadout screen isn't in and loaded."""
+    """How long this start waits at most: longer while someone given the loadout screen isn't in and loaded, and while
+    only spectators are in."""
     most = _load_wait_max()
+    if _spectators_alone(w):
+        most = max(most, COMING_SECONDS)
     if _screens_coming() or (w.get("screens") or set()) & (w.get("loading") or set()):
         most += LOADOUT_SCREEN_SECONDS
     return most
@@ -12516,10 +12545,13 @@ def _load_wait_join(session, late: bool) -> None:
         w.get("loading", set()).discard(launch)
         (w.get("pending") or {}).pop(launch, None)
     now = time.monotonic()
-    old = not w or w.get("released") or now - w.get("since", -1e9) > _load_wait_limit(w)
+    alone = not is_spectator(matchstate.MATCH.by_launch(launch)) and _spectators_alone(w, coming=False)
+    old = not alone and (not w or w.get("released") or now - w.get("since", -1e9) > _load_wait_limit(w))
     screen = _SCREEN_COMING.pop(session.account_id, None) is not None
     if late or not _load_wait_on():
         return
+    if alone:
+        w["since"] = now            # the first player: the usual wait from here on (the timer runs on, _load_wait_time)
     if old:
         token = object()
         w.clear()
@@ -12685,7 +12717,7 @@ def _load_wait_check() -> None:
     w["loading"] &= live                      # one who left isn't waited for
     if not w.get("pending"):
         return
-    if not w["loading"] and not _screens_coming():
+    if not w["loading"] and not _screens_coming() and not _spectators_alone(w):
         _load_wait_loaded(w)
     elif time.monotonic() - w.get("since", 0.0) >= _load_wait_limit(w):
         _load_wait_release(w.get("token"), why="time")        # (the longer wait ended with the last screen)
@@ -12704,8 +12736,9 @@ def _load_wait_loaded(w: dict) -> None:
     def then():
         if _LOAD_WAIT.get("token") is token:
             _LOAD_WAIT["resting"] = False
-            if not _LOAD_WAIT.get("loading") and not _screens_coming():     # (one who began to load meanwhile is
-                _load_wait_release(token, why="loaded")                      # waited for)
+            if (not _LOAD_WAIT.get("loading") and not _screens_coming()     # (one who began to load meanwhile is
+                    and not _spectators_alone(_LOAD_WAIT)):                 # waited for)
+                _load_wait_release(token, why="loaded")
     tm = threading.Timer(rest, then)
     tm.daemon = True
     tm.start()
@@ -16853,6 +16886,10 @@ def _net_note(session) -> None:
         sent = max(0, info["segs_out"] - last[2])
         resent = max(0, info["retrans"] - last[1])
         info["tcp_loss_pct"] = round(100.0 * resent / sent, 2) if sent else 0.0
+    try:
+        _link_note(session, info, now)
+    except Exception as exc:
+        _log_error("link note", exc)
     lost, recv = _udp_loss(session.launch_id)
     # in a match: the bots' hits on this player so far
     extra = {}
@@ -17294,6 +17331,47 @@ def _party_leave_early(aid) -> None:
         _log_error("party_leave_early", exc)
 
 
+# Exit from a match whose connection has died on the way to the player (Dec 26, a player). Their UDP and what their game sent still came; of what the
+# server sent on the match link 30-40 % was lost and then nothing got through any more (the retransmission timer doubled 7
+# times, to 29 s). So their game never heard of its respawns, and Exit waits for the server's 83, which went out on that
+# link only, while the lobby's link brought 32 02, 2e and 0b at once. The game has one handler for both links
+# (0x1402d67e0 looks at the connection only to answer a heartbeat). Now a game that hasn't left LEAVE_ECHO_EVERY seconds
+# after its Exit gets the 83 on the lobby's link too. Without the Exit button's mark it does nothing (0x14030da00).
+# Match setting "leave_on_lobby_link": false = on the match link only, as before.
+def _leave_over_lobby(session) -> None:
+    try:
+        if match_settings().get("leave_on_lobby_link", True) is False:
+            return
+        lobby = _session_of(session.account_id, session.launch_id)
+        if lobby is not None and lobby is not session and lobby.launch_id == session.launch_id:
+            lobby.push(b"\x83")
+    except Exception as exc:
+        _log_error("leave over lobby", exc)
+
+
+# Such a link is noticed (LINK_STALLED_AT doublings of the timer in a row, about 7 s without an answer; a good line has none)
+# and logged once: match_link_stalled, and match_link_back when it answers again. Match setting "match_link_line" (off):
+# the player reads it too, over the lobby's link.
+LINK_STALLED_AT = 5
+LINK_STALLED_LINE = ("Your game gets no answers from this match any more: the connection is stuck somewhere on the way. "
+                     "Press Esc and Exit, then join again.")
+_link_stalled: dict = _keep("_link_stalled", dict)       # launch id -> since when
+
+
+def _link_note(session, info: dict, now: float) -> None:
+    launch, doubled = session.launch_id, int(info.get("backoff") or 0)
+    if doubled >= LINK_STALLED_AT and launch not in _link_stalled:
+        if len(_link_stalled) > 1000:
+            _link_stalled.clear()
+        _link_stalled[launch] = now
+        _log_event("match_link_stalled", account=session.account_id, rto_ms=info.get("rto_ms"), retrans=info.get("retrans"),
+                   segs_out=info.get("segs_out"))
+        if match_settings().get("match_link_line", False) is True:
+            _push_aid(session.account_id, _server_lines(LINK_STALLED_LINE))
+    elif doubled <= 1 and launch in _link_stalled:
+        _log_event("match_link_back", account=session.account_id, seconds=round(now - _link_stalled.pop(launch), 1))
+
+
 def _leave_match(session, payload):
     if len(_LEAVING) > 4000:
         _LEAVING.clear()
@@ -17313,6 +17391,7 @@ def _leave_match(session, payload):
     def again():
         if launch in _exit_seen or time.monotonic() - started > LEAVE_ECHO_FOR:
             return
+        _leave_over_lobby(session)
         push = getattr(session, "push", None)
         if push is None:
             return
@@ -17550,8 +17629,10 @@ _LOCKED_CACHE: dict = {}
 
 def unlock_all_account(account_id) -> bool:
     """Oct 27, the owner: test accounts that own everything, hidden items too
-    (progression "unlock_all_accounts")."""
+    (progression "unlock_all_accounts"; "all" = everybody, progress.unlock_everyone)."""
     try:
+        if progress.unlock_everyone():
+            return account_id is not None
         return int(account_id) in set(progress.settings().get("unlock_all_accounts") or [])
     except (TypeError, ValueError):
         return False
@@ -17679,12 +17760,25 @@ def test_item_open_uids() -> set:
     return out
 
 
+def _hidden_undrawn(account_id) -> set:
+    """With everybody unlocked: the hidden items the game's own boxes give (locked_uids leaves those out: who drew one has it). Only
+    who really drew one sees it."""
+    st = progress_state(account_id, cached_only=True) if account_id is not None else None
+    drawn = {int(i) for k in ("owned", "bought") for i in (st or {}).get(k) or []} | (
+        set(progress.timed_active(st)) if st else set())
+    pos = progress.data().get("positions", {})
+    return {_ITEM_UID_BASE + int(pos[str(i)]) for i in (LOCKED_ITEMS | NO_DROP_ONLY) - drawn if str(i) in pos}
+
+
 def locked_for(account_id) -> set:
     """locked_uids(), except for a test account that has everything. The
     test guns need the client's own data for them (a launcher with their
     items), so even that account gets them only with match_settings.json
     "test_guns": true (the test skins: "test_skins": true). An account of
-    test_item_discord's gets just those items let out (test_items_account)."""
+    test_item_discord's gets just those items let out (test_items_account).
+    With everybody unlocked nobody is a test account: what is hidden stays hidden."""
+    if progress.unlock_everyone():
+        return locked_uids() | _hidden_undrawn(account_id)
     if not unlock_all_account(account_id):
         if test_items_account(account_id):
             return locked_uids() - test_item_open_uids()
@@ -19789,7 +19883,7 @@ def _pug_stats_of(aid: int) -> dict:
            "dmg": int(_PUG_TRACK.get("dmg", {}).get(int(aid), 0)), "rounds": int(_PUG_TRACK.get("rounds") or 0),
            "cl": int(_PUG_TRACK.get("clutch", {}).get(int(aid), 0))}
     try:
-        for row in (weaponrec.take(aid) or {}).values():
+        for row in (_LAST_WEAPON_STATS.get(aid) or {}).values():      # taken by _award_progress
             hits = list(row.get("hits") or [])
             out["shots"] += int(row.get("shots") or 0)
             out["hits"] += sum(int(h) for h in hits[:7])
@@ -21266,7 +21360,14 @@ def clan_frames(aid: int, handle: str | None = None) -> list[bytes]:
     if not clans_on():
         return []
     _clan_fixes()
-    clan = clans.note_member(aid, handle if handle and handle != "Player" else None, _known_level(aid))
+    level = _known_level(aid)
+    if level is None:            # not known yet at a login
+        try:
+            st = progress_state(aid)
+            level = int(progress.wallet(st)["level"]) if st else None
+        except Exception as exc:
+            _log_error("clan level", exc)
+    clan = clans.note_member(aid, handle if handle and handle != "Player" else None, level)
     if clan is None:
         return []
     _to_clan(clan, [clans.state_msg(clan["id"], aid, clans.STATE_LOBBY)], skip=aid)
@@ -23402,6 +23503,7 @@ def clan_msg(session, p: bytes, handle: str = "Player") -> list[bytes]:
             clan, err = clans.create(me, _handle(me), name, summary, cond, mark)
             if clan is None:
                 return [clans.game_message(err, name if err == clans.MSG_NAME_TAKEN else None)]
+            clan = clans.note_member(me, None, _known_level(me)) or clan        # (a new clan has its founder at level 1)
             return [clans.info_msg(clan, 0), clans.members_msg(clan, _clan_state)]
         if sub == 0x01:                                   # Leave Clan / Disband Clan
             clan, others, disbanded = clans.leave(me)
@@ -26383,6 +26485,10 @@ def equip_item(session, p: bytes) -> list[bytes]:
                     _log_event("gear_gender_denied", account=session.account_id, loadout=lo,
                                item=_item_info(uid)[2], char=_item_info(char_uid)[3])
                     return []      # a part made for another character
+                if char_uid and not burst and _fixed_char_refuses(char_uid):
+                    _log_event("gear_fixed_char_refused", account=session.account_id, loadout=lo,
+                               item=_item_info(uid)[2], char=_item_info(char_uid)[3])
+                    return []      # (Dec 27) nothing to wear it on
             except Exception as exc:
                 _log_error("gear gender check", exc)
         real_slot = islot if slot == 0xFF else slot
@@ -27177,6 +27283,18 @@ def _gear_gender_ok(char_uid, gear_uid) -> bool:
     if allowed is None:
         return True                    # a character of its own: _fit_custom_gear
     return int((data.get("item_gender") or {}).get(str(part[2]), 0)) in allowed
+
+
+# (Dec 27, a tester: a head piece didn't show in the match) A character of its own
+# (Kalli, Hawk...) wears no gear: the game's Loadout page locks the costume slots for one. A piece equipped from elsewhere was taken and saved on such a
+# loadout all the same, and the match left it off (_fit_custom_gear). With match setting "gear_fixed_char_refused" (off unless
+# set) it isn't taken, as a piece for the other gender isn't. A Copy Loadout (_equip_burst) sends its pieces in any order.
+def _fixed_char_refuses(char_uid) -> bool:
+    if match_settings().get("gear_fixed_char_refused", False) is not True:
+        return False
+    char = _item_info(char_uid)
+    genders = _load_json_trusted(CUSTOM_GEAR_PATH, {}).get("genders") or {}
+    return bool(genders) and char is not None and char[0] == CHARACTER_ITEM_TYPE and str(char[3]) not in genders
 
 
 def _gender_fit_frames(frames: list, owned=None) -> list:
@@ -28165,12 +28283,27 @@ def _progress_apply(account_id: int, op: str, args: dict) -> dict:
     result = progress.update(account_id, run)
     if op == "match" and isinstance(result, dict) and result.get("level") != result.get("level_before"):
         _party_level_refresh(account_id, result.get("level"))
+        _clan_level_refresh(account_id, result.get("level"))
     return {"state": progress.peek(account_id), "result": result}
 
 
 # A party member's level in the others' party list (Nov 22, a player's report: the party slot said 37, the member's card Lv.39). The list (e4, with the level) went out only when someone
 # joined, so a level gained in a match after that never reached the others. With "party_level_refresh" (default off) a match that raises a member's level sends every member the whole list again, as a new party gets
 # it (EnterParty e7 clears the game's list first, then every member and the leader).
+def _clan_level_refresh(aid: int, level) -> None:
+    """A level gained in a match: into the clan's list, and to its members online here."""
+    try:
+        if not clans_on() or not level:
+            return
+        clan = clans.note_member(aid, None, int(level))
+        if clan is not None:
+            _to_clan(clan, [clans.level_msg(clan["id"], aid, int(level))])
+    except shared.Unreachable:
+        pass                    # their next lobby says it
+    except Exception as exc:
+        _log_error("clan_level_refresh", exc)
+
+
 def _party_level_refresh(aid: int, level=None) -> None:
     try:
         if not parties_on():
@@ -28356,6 +28489,7 @@ def progress_change(account_id: int, op: str, args: dict) -> dict:
             res = out.get("result")
             if isinstance(res, dict) and res.get("level") is not None and res.get("level") != res.get("level_before"):
                 _party_level_refresh(account_id, res.get("level"))
+                _clan_level_refresh(account_id, res.get("level"))
         return out
     return progress_apply(account_id, op, args)
 
@@ -28513,6 +28647,10 @@ def _award_progress(player, won: bool) -> None:
         _log_error("boost clock", exc)
     if not _progress_counts(aid):
         if aid in _CUSTOM_MATCH:
+            # (Dec 26) a custom room's results: the gun panel said 0 shots, 0 %, or the match before
+            rows = weaponrec.take(aid)
+            if rows:
+                _LAST_WEAPON_STATS[aid] = rows
             try:
                 if _pug_award(player, won):
                     _log_progress(aid, "PUG match: result sent to the PUG (no XP: custom room)")
@@ -28981,7 +29119,8 @@ def purchase(session, p: bytes) -> list[bytes]:
     if entry:
         # a box: it stays in Storage until the player opens it there
         suid = int(entry["suid"])
-        out.append(b"\xdd\x03\x01" + storage_record(int(entry["goods"]), suid, source=int(entry.get("source", 0))))
+        out.append(b"\xdd\x03\x01" + storage_record(int(entry["goods"]), suid, source=int(entry.get("source", 0)),
+                                                   new=suid not in _storage_seen(aid, suid)))
         if goods in progress.onetime_packages():
             out.append(shop_purchases_msg(aid))     # the store marks it bought before it redraws
         out.append(b"\x58\x01" + struct.pack("<Q", suid))
@@ -29270,26 +29409,60 @@ STORAGE_CLEAR_SECONDS = 4.0
 _STORAGE_SERIAL = _keep("_storage_serial", lambda: [0])
 
 
+# The red dot on the lobby's Storage button (Dec 26, a player: often on with nothing in Storage, and Receive All doesn't put
+# it out). The lobby (0x1402ca7f0) puts it on for any entry marked new (the record's u8, +0x132) and only ever puts it on:
+# taking the entry out, or clearing the list, leaves it lit. It goes out when the Storage page opens and has a new entry to
+# show (0x140206270; the game then says 6c 4d), and when the lobby itself starts again. An entry that is gone before
+# anyone looked lit it for good: a purchase's receipt (gone after 4 s) and a box opened right where it was bought. And
+# every entry went out as new each time the list was sent again, seen or not. So: new only for what waits in Storage for
+# its owner and hasn't been on the page yet. Match setting "storage_new_once" (on; false = every entry new, as before).
+_STORAGE_SEEN: dict = _keep("_storage_seen", dict)      # account -> storage uids its Storage page has shown, or needn't
+
+
+def _storage_seen(aid, *suids) -> set:
+    """The entries of this account that aren't new (any more); suids are noted as such first."""
+    if aid is None or match_settings().get("storage_new_once", True) is False:
+        return set()
+    if suids:
+        _STORAGE_SEEN.setdefault(int(aid), set()).update(int(s) for s in suids)
+    return _STORAGE_SEEN.get(int(aid)) or set()
+
+
+def storage_shown(session) -> list[bytes]:
+    """UserInfo 6c 4d: the Storage page has shown its new entries. No answer wanted."""
+    aid = getattr(session, "account_id", None)
+    try:
+        st = progress_state(aid, cached_only=True)
+        if isinstance(st, dict) and match_settings().get("storage_new_once", True) is not False:
+            _STORAGE_SEEN[int(aid)] = {int(e["suid"]) for e in st.get("storage") or []}      # (those gone since: forgotten)
+    except Exception as exc:
+        _log_error("storage shown", exc)
+    return []
+
+
 def storage_record(goods: int, storage_uid: int, now: float | None = None, source: int = 0,
-                   sender: str = "") -> bytes:
+                   sender: str = "", new: bool = True) -> bytes:
     """sender: a store gift's sender (progress.SOURCE_PLAYER_GIFT), the
-    record's name (wstr8, at most 0x22 bytes: 0x140272324)."""
+    record's name (wstr8, at most 0x22 bytes: 0x140272324).
+    new: it lights the Storage button's red dot (_STORAGE_SEEN)."""
     t = now if now is not None else time.time()
     kst = time.gmtime(t + 9 * 3600)
     date = struct.pack("<6I", kst.tm_sec, kst.tm_min, kst.tm_hour, kst.tm_mday, kst.tm_mon - 1,
                        kst.tm_year - 1900) + bytes(12)
     name = friends.wstr8(str(sender)[:progress.GIFT_NAME_CHARS]) if sender else b"\x00"
     return (struct.pack("<IQI", goods, storage_uid, source) + date
-            + struct.pack("<IQB", 0, int(t) + 7 * 86400, 1) + name + b"\x00")
+            + struct.pack("<IQB", 0, int(t) + 7 * 86400, 1 if new else 0) + name + b"\x00")
 
 
 STORAGE_PER_FRAME = 110          # 3 + 110 x 67 bytes, under the 8192 frame cap
 
 
-def storage_frames(entries, keep: bool, now: float | None = None) -> list[bytes]:
+def storage_frames(entries, keep: bool, now: float | None = None, seen=()) -> list[bytes]:
     """UpdateStorage dd 03: the Storage list (keep=False: the whole list, the
-    client's old one cleared first; keep=True: entries added to it)."""
-    recs = [storage_record(int(e["goods"]), int(e["suid"]), now, int(e.get("source", 0)), e.get("from") or "")
+    client's old one cleared first; keep=True: entries added to it).
+    seen: the storage uids that aren't new (_storage_seen)."""
+    recs = [storage_record(int(e["goods"]), int(e["suid"]), now, int(e.get("source", 0)), e.get("from") or "",
+                           new=int(e["suid"]) not in seen)
             for e in entries]
     out = []
     for i in range(0, max(1, len(recs)), STORAGE_PER_FRAME):
@@ -29378,7 +29551,7 @@ def supply_claim(session, p: bytes) -> list[bytes]:
         m = supply_state_msg(session.account_id, res.get("state"))
         return [m] if m is not None else []
     e = r["storage"]
-    return (storage_frames([e], keep=True)
+    return (storage_frames([e], keep=True, seen=_storage_seen(session.account_id, int(e["suid"])))
             + [b"\x19\x09" + struct.pack("<IB", bid, 1)])
 
 
@@ -29386,7 +29559,7 @@ def storage_lobby(account_id: int) -> list[bytes]:
     st = progress_state(account_id)
     if st is None:
         return []
-    return storage_frames(st.get("storage") or [], keep=False)
+    return storage_frames(st.get("storage") or [], keep=False, seen=_storage_seen(account_id))
 
 
 def _left_text(seconds: int) -> str:
@@ -31677,6 +31850,10 @@ def receive_storage(session, p: bytes) -> list[bytes]:
         # or not, and after Receive All one stayed lit with nothing left to
         # receive (Oct 27)
         out += storage_frames([], keep=False)
+        if not box and match_settings().get("storage_new_once", True) is not False:
+            # a dot that is on already: the lobby (0x1402ccc50) puts it out at a dd 01 while the Storage page is open, and
+            # only that page receives something that isn't a box. Nothing else in the game reads a dd 01 (0x1402dd2b0).
+            out.append(b"\xdd\x01")
     if box and res.get("ok"):
         _storage_resync_later(session)
     _log_progress(aid, f"storage {suid:x}: {('box ' + str(box['goods'])) if box else 'received' if res.get('ok') else 'not found'}")
@@ -31704,7 +31881,7 @@ def _storage_resync_later(session) -> None:
             st = progress_state(aid, cached_only=True)
             if not isinstance(st, dict):
                 return
-            for m in storage_frames(list(st.get("storage") or []), keep=False):
+            for m in storage_frames(list(st.get("storage") or []), keep=False, seen=_storage_seen(aid)):
                 push(m)
         except OSError:
             return
@@ -31773,7 +31950,8 @@ def _purchase_receipt(session, goods: int, uids=()) -> list[bytes]:
         t = threading.Timer(STORAGE_CLEAR_SECONDS, clear)
         t.daemon = True
         t.start()
-    return [b"\xdd\x03\x01" + storage_record(goods, suid), b"\x58\x01" + struct.pack("<Q", suid)]
+    return [b"\xdd\x03\x01" + storage_record(goods, suid, new=suid not in _storage_seen(aid, suid)),
+            b"\x58\x01" + struct.pack("<Q", suid)]
 
 
 # "Can't kill or be killed" until the game is restarted (Oct 25).
@@ -38424,7 +38602,7 @@ def make_login_handler(store):
         # the highlight and the results (Nov 10; Nov 9, a player: the main menu's top
         # bar over the results). Main server, Nov 10: dd 03 -> 6c 4d 40 ms
         # later -> our 2e.
-        "6c4d": lambda s, p: [],
+        "6c4d": lambda s, p: storage_shown(s),
         # UserInfo 6c 66 <u32 challenge>: Get Reward on a Battle Pass challenge (0x1401d4190). Ours pay when they are done
         # and say so (progress.paid_at_once), so the button only shows in a game that was open before that.
         "6c66": lambda s, p: [],

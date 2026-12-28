@@ -21,6 +21,7 @@ from sightline_dev import login_flow, matchstate  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from test_bot_ai import BotCase, make_bot  # noqa: E402
+from quiet_pumps import setUpModule, tearDownModule  # noqa: E402,F401  (its loop takes out who sent no traffic)
 
 bots = login_flow.bots
 A, B, ENEMY = 0x2501, 0x2502, 0x2503

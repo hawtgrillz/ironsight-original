@@ -41,7 +41,7 @@ class StorageSeen(unittest.TestCase):
         with open(lf.__file__, encoding="utf-8") as fh:
             src = fh.read()
         self.assertIn('"6c": lambda s, p: enter_lobby_reply(s)', src)
-        self.assertIn('"6c4d": lambda s, p: []', src)
+        self.assertIn('"6c4d": lambda s, p: storage_shown(s)', src)
 
 
 if __name__ == "__main__":

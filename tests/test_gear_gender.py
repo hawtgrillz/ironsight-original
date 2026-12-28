@@ -64,6 +64,23 @@ class GearGender(unittest.TestCase):
         self.assertIn(lf._equip_reply(0, 3, 1, uid(BUN_HAIR)), out)
         self.assertIn(lf._equip_reply(0, 4, 1, uid(TWO_BLOCK)), out)       # theirs stays
 
+    def test_a_fixed_character_takes_no_gear(self):
+        kalli, cyclops, on = 6507, 15137, {"gear_fixed_char_refused": True}
+        lf.match_settings = lambda: on
+        for char, worn in ((kalli, False), (MALE, True), (FEMALE, True)):
+            equip(char, 1, 0xFF)
+            self.assertEqual(bool(equip(cyclops, 1, 1)), worn, char)
+            held = lf._load_json(lf.EQUIP_PATH, {})[str(S.account_id)].get("1:8:1")
+            self.assertEqual(bool(held) and struct.unpack_from("<Q", bytes.fromhex(held), 4)[0] == uid(cyclops), worn)
+        equip(kalli, 2, 0xFF)
+        self.assertTrue(equip(cyclops, 3, 1))                   # another loadout, no character picked yet: the male one's
+        on["equip_settle_seconds"] = 0.5                        # a Copy Loadout: its pieces in any order
+        equip(kalli, 2, 0xFF)
+        self.assertTrue(equip(cyclops, 2, 1))
+        lf.match_settings = lambda: {}                          # off: taken as before
+        equip(kalli, 4, 0xFF)
+        self.assertTrue(equip(cyclops, 4, 1))
+
     def test_switched_off(self):
         lf.match_settings = lambda: {"gear_gender_check": False}
         equip(FEMALE, 1, 0xFF)

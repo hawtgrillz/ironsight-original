@@ -30,10 +30,12 @@ class Match(unittest.TestCase):
 
     def test_a_match_adds_up_per_gun(self):
         wr.hold(AID, AK, now=100.0)
-        for _ in range(10):
+        for i in range(10):                 # the game sends a hit before its shot
+            if i == 0:
+                wr.hit(AID, AK, 0, 1500.0)  # head
+            if i == 5:
+                wr.hit(AID, AK, 2, 2500.0)  # chest
             wr.shot(AID, AK)
-        wr.hit(AID, AK, 0, 1500.0)          # head
-        wr.hit(AID, AK, 2, 2500.0)          # chest
         wr.kill(AID, AK, headshot=True)
         wr.assist(AID, AK)
         wr.death(AID, AK, now=130.0)
@@ -50,6 +52,29 @@ class Match(unittest.TestCase):
         for _ in range(8):                  # a shotgun's pellets
             wr.hit(AID, AK, 2)
         self.assertEqual(sum(wr.take(AID)[str(AK)]["hits"]), 1)
+
+    def test_pellets_do_not_fill_up_misses(self):
+        """Dec 26, a tester's report. Ten shots with a shotgun, two of them hit."""
+        for i in range(10):
+            for _ in range(6 if i in (4, 9) else 0):
+                wr.hit(AID, 190, 2)
+            wr.shot(AID, 190)
+        row = wr.take(AID)["190"]
+        self.assertEqual((row["shots"], sum(row["hits"])), (10, 2))
+
+    def test_the_first_shot_s_hit_counts(self):
+        for _ in range(3):
+            wr.hit(AID, 112, 0)
+            wr.shot(AID, 112)
+        row = wr.take(AID)["112"]
+        self.assertEqual((row["shots"], row["hits"][0]), (3, 3))
+
+    def test_the_last_hit_ends_the_match_before_its_shot(self):
+        wr.hit(AID, 112, 0)
+        row = wr.take(AID)["112"]
+        self.assertEqual((row["shots"], row["hits"][0]), (1, 1))
+        wr.hit(AID, 112, 0)                 # the next match starts clean
+        self.assertEqual(wr.take(AID)["112"]["hits"][0], 1)
 
     def test_switching_guns_splits_the_time(self):
         wr.hold(AID, AK, now=0.0)

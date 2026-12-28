@@ -31,11 +31,12 @@ class Record(unittest.TestCase):
         self.addCleanup(wr.drop, AID)
 
     def test_aimed_shots_and_hits_are_a_subset(self):
-        for i in range(10):
+        for i in range(10):                           # each hit comes before its shot
+            if i == 0:
+                wr.hit(AID, AK, 0, 1000.0)            # a hip-fire head shot
+            elif i >= 4:
+                wr.hit(AID, AK, 2, 3000.0, aimed=i >= 6)
             wr.shot(AID, AK, aimed=i >= 6)            # 4 aimed
-        wr.hit(AID, AK, 0, 1000.0)                    # a hip-fire head shot
-        for _ in range(6):
-            wr.hit(AID, AK, 2, 3000.0, aimed=True)    # only 4 aimed shots: 4 aimed hits, 2 more as hip fire
         row = wr.take(AID)[str(AK)]
         self.assertEqual((row["shots"], row["aimed_shots"]), (10, 4))
         self.assertEqual(row["hits"], [1, 0, 6, 0, 0, 0, 0])
