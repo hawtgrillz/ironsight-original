@@ -527,8 +527,11 @@ def port_problem(port: int, udp: bool, address: str) -> str | None:
     """None when `port` can be opened on `address`; else "used" or "blocked"."""
     if not udp and tcp_open(port):
         return "used"
-    # Windows lets one program take a port on 127.0.0.1 and another on 0.0.0.0: both are tried
-    for where in dict.fromkeys((address, "127.0.0.1", "0.0.0.0")):
+    # Windows lets one program take a port on 127.0.0.1 and another on 0.0.0.0, so both are checked. For this PC alone
+    # 0.0.0.0 is only looked up, never opened: opening it makes Windows' firewall ask to let others in.
+    if udp and address == "127.0.0.1" and udp_on_all_addresses(port):
+        return "used"
+    for where in dict.fromkeys((address, "127.0.0.1")):
         s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM if udp else socket.SOCK_STREAM)
         try:
             if not WINDOWS and not udp:
@@ -539,6 +542,12 @@ def port_problem(port: int, udp: bool, address: str) -> str | None:
         finally:
             s.close()
     return None
+
+
+def udp_on_all_addresses(port: int) -> bool:
+    """A program has this UDP port on 0.0.0.0, as Windows' own netstat says. (Elsewhere opening 127.0.0.1 fails then.)"""
+    return WINDOWS and any(line.split()[:2] == ["UDP", f"0.0.0.0:{port}"]
+                           for line in quiet_output(["netstat", "-ano", "-p", "UDP"]).splitlines())
 
 
 def port_user(port: int, udp: bool) -> str:
